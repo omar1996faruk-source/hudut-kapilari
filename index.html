@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hudut Kapıları | Genel Bilgilendirme</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',sans-serif;background:#07255A url("./arka-plan.jpg") center/cover fixed no-repeat;color:#141414;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E9E6DD;z-index:50}
+.nav{max-width:1280px;margin:auto;padding:0 20px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:800;letter-spacing:.12em;font-size:13px;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.logo span{color:#8A6D2B}
+.menu{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{border:none;background:none;padding:10px 13px;border-radius:100px;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s;color:#141414;font-family:'Inter',sans-serif;font-size:14px}
+.menu button:hover{background:#F0EFEA}
+.menu button.active{background:#141414;color:#fff}
+.auth{display:flex;gap:8px;align-items:center;white-space:nowrap;flex-shrink:0}
+.auth button{padding:9px 14px;border-radius:100px;font-weight:700;cursor:pointer;border:1px solid #DDD;background:#fff;transition:.15s;font-family:'Inter',sans-serif;font-size:13px;color:#141414}
+.auth .kaydol{background:#141414;color:#fff;border-color:#141414}
+.auth .adminBtn{background:#FFF4D6;border-color:#E6C87A;color:#5E4712;position:relative}
+.auth .cikis{background:#FFE3E3!important;border-color:#F0B8B8!important;color:#D32F2F!important}
+.badgeCount{position:absolute;top:-6px;right:-6px;background:#D32F2F;color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:100px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-weight:800}
+main{max-width:1100px;margin:auto;padding:36px 20px 96px;min-height:72vh}
+.card{background:rgba(255,255,255,.97);border:1px solid #E9E6DD;border-radius:20px;padding:24px;margin-top:16px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #DDD;border-radius:12px;margin-top:6px;font-size:15px;background:#fff;font-family:'Inter',sans-serif;color:#141414}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0B3D91}
+label{font-size:12px;font-weight:800;letter-spacing:.04em;color:#333;display:block;margin-top:12px}
+.btn{width:100%;background:#141414;color:#fff;border:none;padding:14px 18px;border-radius:12px;font-weight:800;cursor:pointer;margin-top:16px;font-size:14px;font-family:'Inter',sans-serif;transition:.15s}
+.btn:hover{opacity:.92}
+.btnMaviSolid{background:#0B3D91;color:#fff;border:none;padding:12px 18px;border-radius:100px;font-weight:800;cursor:pointer;font-size:14px;font-family:'Inter',sans-serif;transition:.15s}
+.btnMaviSolid:hover{opacity:.92}
+.btnYes{background:#1B7A3D;color:#fff;border:none;padding:8px 14px;border-radius:100px;font-weight:700;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif}
+.btnNo{background:#fff;color:#D32F2F;border:1px solid #F0B8B8;padding:8px 14px;border-radius:100px;font-weight:700;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif}
+.geriBtn{background:rgba(255,255,255,.95);border:1px solid #DDD;padding:10px 18px;border-radius:100px;font-weight:800;cursor:pointer;margin-bottom:14px;font-size:14px;font-family:'Inter',sans-serif;color:#141414}
+.modal{position:fixed;inset:0;background:rgba(10,15,28,.58);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.open{display:flex}
+.box{background:#fff;width:100%;max-width:480px;border-radius:22px;padding:26px;position:relative;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.close{position:absolute;right:16px;top:14px;border:none;background:#F3F4F6;width:32px;height:32px;border-radius:100px;font-size:16px;cursor:pointer;font-weight:700;color:#141414}
+.small{font-size:13px;color:#666;line-height:1.55}
+.rolOgrenci{background:#E8F0FE;color:#1A56DB;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:800}
+.rolAdmin{background:#FFF4D6;color:#8A6D2B;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:800}
+.durumBekliyor{background:#FFF4D6;color:#8A6D2B;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:800}
+.durumOnayli{background:#E6F4EA;color:#1B7A3D;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:800}
+.durumRed{background:#FCE8E6;color:#D32F2F;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:800}
+.kapiEtiket{background:#F3F4F6;color:#374151;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700;display:inline-block;margin-top:6px}
+.kullaniciKart{background:rgba(255,255,255,.48);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:18px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.hero{position:relative;border-radius:24px;overflow:hidden;padding:56px 32px;color:#fff;background:rgba(7,37,90,.22);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.32);min-height:410px;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(5,22,54,.52) 0%,rgba(7,37,90,.28) 58%,rgba(7,37,90,.08) 100%)}
+.heroIcerik{position:relative;z-index:2;max-width:640px}
+.heroIcerik h1{font-family:'Fraunces',serif;font-size:46px;line-height:1.08;margin:12px 0;font-weight:700}
+.heroRozet{background:#fff;color:#0B3D91;padding:7px 14px;border-radius:100px;font-weight:800;font-size:12px;letter-spacing:.08em;display:inline-block}
+.heroButonlar{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btnMavi{background:#fff;color:#0B3D91;border:none;padding:12px 20px;border-radius:100px;font-weight:800;cursor:pointer;font-size:14px;font-family:'Inter',sans-serif}
+.btnBeyaz{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.75);padding:12px 20px;border-radius:100px;font-weight:800;cursor:pointer;font-size:14px;font-family:'Inter',sans-serif}
+.maviKartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.maviKart{background:rgba(255,255,255,.97);border:1px solid #DCE6F5;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.maviKart b{color:#0B3D91;font-size:17px}
+.tahditKart{cursor:pointer;transition:.15s}
+.tahditKart:hover{background:rgba(255,255,255,.68);transform:translateY(-1px)}
+.tahditDetayModal{position:fixed;inset:0;background:rgba(10,15,28,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:120;padding:16px}
+.tahditDetayModal.open{display:flex}
+.tahditDetayKutu{background:#fff;width:100%;max-width:600px;border-radius:22px;padding:26px;position:relative;max-height:88vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.tahditDetayRozet{display:inline-flex;align-items:center;justify-content:center;min-width:74px;padding:8px 14px;border-radius:12px;background:#D32F2F;color:#fff;font-weight:800;font-size:18px;letter-spacing:.04em}
+.tahditBolum{background:#FAF9F5;border:1px solid #ECE9E0;border-radius:14px;padding:14px 16px;margin-top:12px}
+.tahditBolumBaslik{font-size:12px;font-weight:800;letter-spacing:.04em;color:#0B3D91;text-transform:uppercase;margin-bottom:6px}
+.tahditKart{background:rgba(255,255,255,.48);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.6);border-radius:16px;padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.tahditSol{display:flex;gap:14px;align-items:flex-start;flex:1}
+.tahditKod{min-width:80px;text-align:center;background:#141414;color:#fff;border-radius:12px;padding:10px 8px;font-weight:800;font-size:16px;flex-shrink:0}
+.tahditKod.ç,.tahditKod.c{background:#D32F2F}
+.tahditKod.g{background:#7B1FA2}
+.tahditKod.n{background:#E65100}
+.tahditKod.v{background:#0B3D91}
+.tahditKod.o{background:#00695C}
+.tahditKod.k{background:#37474F}
+.tahditKod.m{background:#6D4C41}
+.filtreSatir{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filtreBtn{border:1px solid #DDD;background:#fff;padding:8px 14px;border-radius:100px;font-weight:700;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;color:#141414}
+.filtreBtn.active{background:#141414;color:#fff;border-color:#141414}
+.sonucKutu{background:rgba(244,248,255,.55);border:1px solid #C7DCFF;border-radius:16px;padding:20px;margin-top:18px}
+.uyariKutu{background:rgba(255,248,231,.52);border:1px solid #F3D488;border-radius:14px;padding:14px 16px;font-size:13px;color:#5E4712;margin-top:14px;line-height:1.55}
+.checkItem{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid #EEE;border-radius:12px;margin-top:8px;cursor:pointer;transition:.12s}
+.checkItem:hover{background:#FAF9F5}
+.checkItem input[type="checkbox"]{width:18px;height:18px;margin:2px 0 0 0;cursor:pointer;accent-color:#0B3D91;flex-shrink:0}
+.checkItem.tamam{background:#F0F9F3;border-color:#B7E1C4}
+.checkItem.tamam span{text-decoration:line-through;color:#4B7A5A}
+.bosDurum{text-align:center;padding:38px 20px;border:1.5px dashed #D8D4C8;border-radius:18px;background:#FCFBF7}
+.altMenu{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-top:1px solid rgba(233,230,221,.6);display:none;z-index:90;padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}
+.altMenu button{border:none;background:none;font-size:11px;font-weight:700;cursor:pointer;padding:6px 4px;border-radius:10px;flex:1;color:#141414;font-family:'Inter',sans-serif}
+.altMenu button.active{background:#141414;color:#fff}
+@media(max-width:850px){
+  .kullaniciKart,.tahditKart{flex-direction:column}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .nav{height:auto;padding:10px 12px;flex-wrap:wrap}
+  .menu{order:3;width:100%;padding-bottom:4px}
+  .logo{font-size:12px}
+  .auth button{padding:8px 10px;font-size:12px}
+  #hosgeldin{display:none!important}
+  .altMenu{display:flex}
+  main{padding-bottom:110px}
+}
+@media(max-width:750px){
+  .hero{padding:36px 20px;min-height:360px}
+  .heroIcerik h1{font-size:34px}
+  .maviKartlar{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="sayfaAc('anasayfa',document.getElementById('mAnasayfa'))">HUDUT KAPILARI <span>•</span> TR</div>
+    <div class="menu">
+      <button id="mAnasayfa" class="active" onclick="sayfaAc('anasayfa',this)">Anasayfa</button>
+      <button id="mCeza" onclick="sayfaAc('ceza',this)">Ceza Hesaplama</button>
+      <button id="mTahdit" onclick="sayfaAc('tahdit',this)">Tahdit Kodları</button>
+      <button id="mDeport" onclick="sayfaAc('deport',this)">DEPORT</button>
+      <button id="mEvrak" onclick="sayfaAc('evrak',this)">Evraklar</button>
+      <button id="mSistem" onclick="sayfaAc('sistem',this)">Sistem</button>
+      <button id="menuKullanicilar" onclick="sayfaAc('kullanicilar',this)" style="display:none;background:#FFF4D6">
+        👥 Kullanıcılar <span id="menuBekleyen" style="background:#D32F2F;color:#fff;border-radius:100px;padding:2px 7px;font-size:11px;display:none">0</span>
+      </button>
+    </div>
+    <div class="auth">
+      <span id="hosgeldin" style="font-size:13px;font-weight:700;display:none"></span>
+      <button id="btnGiris" onclick="modalAc('girisModal')">Giriş</button>
+      <button id="btnKaydol" class="kaydol" onclick="modalAc('kayitModal')">Kaydol</button>
+      <button id="btnAdmin" class="adminBtn" onclick="sayfaAc('kullanicilar',document.getElementById('menuKullanicilar'))" style="display:none">👑 Admin <span id="bekleyenRozet" class="badgeCount" style="display:none">0</span></button>
+      <button id="btnCikis" class="cikis" onclick="cikisYap()" style="display:none">Çıkış Yap</button>
+    </div>
+  </div>
+</header>
+
+<main id="icerik"></main>
+
+<div class="altMenu">
+  <button id="altAnasayfa" class="active" onclick="sayfaAc('anasayfa',document.getElementById('mAnasayfa'))">🏠<br>Anasayfa</button>
+  <button id="altCeza" onclick="sayfaAc('ceza',document.getElementById('mCeza'))">🧮<br>Ceza</button>
+  <button id="altTahdit" onclick="sayfaAc('tahdit',document.getElementById('mTahdit'))">🚫<br>Tahdit</button>
+  <button id="altDeport" onclick="sayfaAc('deport',document.getElementById('mDeport'))">✈️<br>Deport</button>
+  <button id="altEvrak" onclick="sayfaAc('evrak',document.getElementById('mEvrak'))">📄<br>Evrak</button>
+</div>
+
+
+<!-- TAHDİT DETAY MODALI -->
+<div class="tahditDetayModal" id="tahditDetayModal" onclick="if(event.target===this)tahditDetayKapat()">
+  <div class="tahditDetayKutu" id="tahditDetayIcerik"></div>
+</div>
+
+<!-- KAYIT MODALI -->
+<div class="modal" id="kayitModal">
+  <div class="box">
+    <button class="close" onclick="modalKapat('kayitModal')">✕</button>
+    <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">Öğrenci Kayıt Talebi</h2>
+    <p class="small">Yeni hesaplar otomatik olarak <b>Öğrenci</b> (standart kullanıcı) rolünde oluşturulur. Şifreniz admin onayından sonra size admin tarafından tanımlanıp iletilecektir.</p>
+    <label>AD SOYAD *</label>
+    <input id="k_ad" placeholder="Ad Soyad">
+    <label>MAİL *</label>
+    <input id="k_mail" type="email" placeholder="ornek@mail.com">
+    <label>SİCİL / ÖĞRENCİ NO *</label>
+    <input id="k_sicil" placeholder="Sicil veya öğrenci no (0000 hariç)">
+    <label>HUDUT KAPISI / GÖREV YERİ *</label>
+    <select id="k_kapi">
+      <option value="">-- Hudut Kapınızı Seçin --</option>
+      <optgroup label="✈️ HAVALİMANLARI">
+        <option>İstanbul Havalimanı (IST)</option>
+        <option>İstanbul Sabiha Gökçen Havalimanı (SAW)</option>
+        <option>Ankara Esenboğa Havalimanı (ESB)</option>
+        <option>İzmir Adnan Menderes Havalimanı (ADB)</option>
+        <option>Antalya Havalimanı (AYT)</option>
+        <option>Adana Şakirpaşa Havalimanı (ADA)</option>
+        <option>Trabzon Havalimanı (TZX)</option>
+        <option>Gaziantep Havalimanı (GZT)</option>
+        <option>Kayseri Erkilet Havalimanı (ASR)</option>
+        <option>Konya Havalimanı (KYA)</option>
+        <option>Diyarbakır Havalimanı (DIY)</option>
+        <option>Erzurum Havalimanı (ERZ)</option>
+        <option>Elazığ Havalimanı (EZS)</option>
+        <option>Şanlıurfa GAP Havalimanı (GNY)</option>
+        <option>Van Ferit Melen Havalimanı (VAN)</option>
+        <option>Samsun Çarşamba Havalimanı (SZF)</option>
+        <option>Bodrum Milas Havalimanı (BJV)</option>
+        <option>Dalaman Havalimanı (DLM)</option>
+        <option>Alanya Gazipaşa Havalimanı (GZP)</option>
+        <option>Denizli Çardak Havalimanı (DNZ)</option>
+        <option>Hatay Havalimanı (HTY)</option>
+        <option>Mardin Havalimanı (MQM)</option>
+        <option>Batman Havalimanı (BAL)</option>
+        <option>Ağrı Ahmed-i Hani Havalimanı (AJI)</option>
+        <option>Kars Harakani Havalimanı (KSY)</option>
+        <option>Malatya Erhaç Havalimanı (MLX)</option>
+        <option>Sivas Nuri Demirağ Havalimanı (VAS)</option>
+        <option>Kahramanmaraş Havalimanı (KCM)</option>
+        <option>Adıyaman Havalimanı (ADF)</option>
+        <option>Muş Sultan Alparslan Havalimanı (MSR)</option>
+        <option>Siirt Havalimanı (SXZ)</option>
+        <option>Şırnak Şerafettin Elçi Havalimanı (NKT)</option>
+        <option>Hakkari Yüksekova Selahaddin Eyyubi Havalimanı (YKO)</option>
+        <option>Iğdır Şehit Bülent Aydın Havalimanı (IGD)</option>
+        <option>Çanakkale Havalimanı (CKZ)</option>
+        <option>Balıkesir Koca Seyit Havalimanı (EDO)</option>
+        <option>Bursa Yenişehir Havalimanı (YEI)</option>
+        <option>Eskişehir Hasan Polatkan Havalimanı (AOE)</option>
+        <option>Tekirdağ Çorlu Atatürk Havalimanı (TEQ)</option>
+        <option>Ordu Giresun Havalimanı (OGU)</option>
+        <option>Rize Artvin Havalimanı (RZV)</option>
+        <option>Kastamonu Havalimanı (KFS)</option>
+        <option>Sinop Havalimanı (NOP)</option>
+        <option>Amasya Merzifon Havalimanı (MZH)</option>
+        <option>Nevşehir Kapadokya Havalimanı (NAV)</option>
+        <option>Uşak Havalimanı (USQ)</option>
+        <option>Kütahya Zafer Havalimanı (KZR)</option>
+        <option>Çukurova Uluslararası Havalimanı (COV)</option>
+        <option>Yozgat Havalimanı</option>
+        <option>Bayburt Gümüşhane Havalimanı</option>
+        <option>Çanakkale Gökçeada Havalimanı</option>
+      </optgroup>
+      <optgroup label="🚧 KARA HUDUT KAPILARI - BULGARİSTAN">
+        <option>Kapıkule Kara Hudut Kapısı - Edirne</option>
+        <option>Hamzabeyli Kara Hudut Kapısı - Edirne</option>
+        <option>İpsala Kara Hudut Kapısı - Edirne</option>
+        <option>Pazarkule Kara Hudut Kapısı - Edirne</option>
+        <option>Dereköy Kara Hudut Kapısı - Kırklareli</option>
+      </optgroup>
+      <optgroup label="🚧 KARA HUDUT KAPILARI - GÜRCİSTAN">
+        <option>Sarp Kara Hudut Kapısı - Artvin</option>
+        <option>Türkgözü Kara Hudut Kapısı - Ardahan</option>
+        <option>Aktaş Kara Hudut Kapısı - Ardahan</option>
+        <option>Canbaz - Çıldır Kara Hudut Kapısı</option>
+      </optgroup>
+      <optgroup label="🚧 KARA HUDUT KAPILARI - İRAN">
+        <option>Gürbulak Kara Hudut Kapısı - Ağrı</option>
+        <option>Kapıköy Kara Hudut Kapısı - Van</option>
+        <option>Esendere Kara Hudut Kapısı - Hakkari</option>
+      </optgroup>
+      <optgroup label="🚧 KARA HUDUT KAPILARI - IRAK">
+        <option>Habur Kara Hudut Kapısı - Şırnak</option>
+        <option>Üzümlü - Derecik Kara Hudut Kapısı</option>
+        <option>Ovaköy Kara Hudut Kapısı</option>
+      </optgroup>
+      <optgroup label="🚧 KARA HUDUT KAPILARI - SURİYE">
+        <option>Cilvegözü Kara Hudut Kapısı - Hatay</option>
+        <option>Öncüpınar Kara Hudut Kapısı - Kilis</option>
+        <option>Karkamış Kara Hudut Kapısı - Gaziantep</option>
+        <option>Akçakale Kara Hudut Kapısı - Şanlıurfa</option>
+        <option>Ceylanpınar Kara Hudut Kapısı - Şanlıurfa</option>
+        <option>Nusaybin Kara Hudut Kapısı - Mardin</option>
+        <option>Şenyurt Kara Hudut Kapısı - Mardin</option>
+        <option>Yayladağı Kara Hudut Kapısı - Hatay</option>
+        <option>Zeytin Dalı - Çobanbey Kara Hudut Kapısı</option>
+      </optgroup>
+      <optgroup label="🚢 DENİZ HUDUT KAPILARI">
+        <option>İstanbul Karaköy Deniz Hudut Kapısı</option>
+        <option>İzmir Alsancak Deniz Hudut Kapısı</option>
+        <option>Antalya Deniz Hudut Kapısı</option>
+        <option>Mersin Deniz Hudut Kapısı</option>
+        <option>Trabzon Deniz Hudut Kapısı</option>
+        <option>Bodrum Deniz Hudut Kapısı</option>
+        <option>Marmaris Deniz Hudut Kapısı</option>
+        <option>Kuşadası Deniz Hudut Kapısı</option>
+        <option>Fethiye Deniz Hudut Kapısı</option>
+        <option>Çanakkale Deniz Hudut Kapısı</option>
+      </optgroup>
+      <optgroup label="🏢 DİĞER / MERKEZ">
+        <option>İl Müdürlüğü / Diğer Birim</option>
+        <option>Diğer - Listede Yok</option>
+      </optgroup>
+    </select>
+    <button class="btn" onclick="kaydol()">Öğrenci Kayıt Talebi Gönder →</button>
+    <p id="kayitMesaj" class="small" style="text-align:center;margin-top:10px"></p>
+  </div>
+</div>
+
+<!-- GİRİŞ MODALI -->
+<div class="modal" id="girisModal">
+  <div class="box">
+    <button class="close" onclick="modalKapat('girisModal')">✕</button>
+    <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">Giriş Yap</h2>
+    <p class="small">Sicil numaranız ve şifrenizle giriş yapın.</p>
+    <label>SİCİL NO *</label>
+    <input id="g_sicil" placeholder="Sicil numaranız">
+    <label>ŞİFRE *</label>
+    <input id="g_sifre" type="password" placeholder="Şifreniz">
+    <button class="btn" onclick="girisYap()">Giriş Yap →</button>
+    <p id="girisMesaj" class="small" style="text-align:center;margin-top:10px"></p>
+  </div>
+</div>
+
+<script>
+const ADMIN_MAIL = "omar1996faruk@hotmail.com";
+const ADMIN_SICIL = "0000";
+const IZIN_TANIMLARI = [
+  { key: "ceza", ad: "Ceza Hesaplama" },
+  { key: "tahdit", ad: "Tahdit Kodları" },
+  { key: "deport", ad: "DEPORT Süreci" },
+  { key: "evrak", ad: "Evraklar" },
+  { key: "sistem", ad: "Sistem" }
+];
+const VARSAYILAN_IZINLER = ["ceza", "tahdit", "deport", "evrak", "sistem"];
+
+const VARSAYILAN_ULKELER = [
+  { ad: "Almanya", varsayilanGun: 90 },
+  { ad: "Amerika Birleşik Devletleri", varsayilanGun: 90 },
+  { ad: "Arnavutluk", varsayilanGun: 90 },
+  { ad: "Avustralya", varsayilanGun: 90 },
+  { ad: "Avusturya", varsayilanGun: 90 },
+  { ad: "Azerbaycan", varsayilanGun: 90 },
+  { ad: "Bahreyn", varsayilanGun: 90 },
+  { ad: "Belçika", varsayilanGun: 90 },
+  { ad: "Birleşik Arap Emirlikleri", varsayilanGun: 90 },
+  { ad: "Birleşik Krallık", varsayilanGun: 90 },
+  { ad: "Bosna-Hersek", varsayilanGun: 90 },
+  { ad: "Brezilya", varsayilanGun: 90 },
+  { ad: "Bulgaristan", varsayilanGun: 90 },
+  { ad: "Cezayir", varsayilanGun: 90 },
+  { ad: "Çekya", varsayilanGun: 90 },
+  { ad: "Çin", varsayilanGun: 90 },
+  { ad: "Danimarka", varsayilanGun: 90 },
+  { ad: "Endonezya", varsayilanGun: 30 },
+  { ad: "Ermenistan", varsayilanGun: 90 },
+  { ad: "Estonya", varsayilanGun: 90 },
+  { ad: "Fas", varsayilanGun: 90 },
+  { ad: "Filipinler", varsayilanGun: 30 },
+  { ad: "Finlandiya", varsayilanGun: 90 },
+  { ad: "Fransa", varsayilanGun: 90 },
+  { ad: "Güney Afrika", varsayilanGun: 30 },
+  { ad: "Güney Kore", varsayilanGun: 90 },
+  { ad: "Gürcistan", varsayilanGun: 90 },
+  { ad: "Hindistan", varsayilanGun: 90 },
+  { ad: "Hollanda", varsayilanGun: 90 },
+  { ad: "Irak", varsayilanGun: 90 },
+  { ad: "İran", varsayilanGun: 90 },
+  { ad: "İrlanda", varsayilanGun: 90 },
+  { ad: "İspanya", varsayilanGun: 90 },
+  { ad: "İsrail", varsayilanGun: 90 },
+  { ad: "İsveç", varsayilanGun: 90 },
+  { ad: "İsviçre", varsayilanGun: 90 },
+  { ad: "İtalya", varsayilanGun: 90 },
+  { ad: "Japonya", varsayilanGun: 90 },
+  { ad: "Kanada", varsayilanGun: 90 },
+  { ad: "Karadağ", varsayilanGun: 90 },
+  { ad: "Katar", varsayilanGun: 90 },
+  { ad: "Kazakistan", varsayilanGun: 90 },
+  { ad: "Kırgızistan", varsayilanGun: 90 },
+  { ad: "Kolombiya", varsayilanGun: 90 },
+  { ad: "Kosova", varsayilanGun: 90 },
+  { ad: "Kuveyt", varsayilanGun: 90 },
+  { ad: "Kuzey Kıbrıs Türk Cumhuriyeti", varsayilanGun: 90 },
+  { ad: "Kuzey Makedonya", varsayilanGun: 90 },
+  { ad: "Letonya", varsayilanGun: 90 },
+  { ad: "Libya", varsayilanGun: 90 },
+  { ad: "Litvanya", varsayilanGun: 90 },
+  { ad: "Lübnan", varsayilanGun: 90 },
+  { ad: "Macaristan", varsayilanGun: 90 },
+  { ad: "Malezya", varsayilanGun: 90 },
+  { ad: "Meksika", varsayilanGun: 90 },
+  { ad: "Mısır", varsayilanGun: 90 },
+  { ad: "Moğolistan", varsayilanGun: 30 },
+  { ad: "Moldova", varsayilanGun: 90 },
+  { ad: "Nijerya", varsayilanGun: 90 },
+  { ad: "Norveç", varsayilanGun: 90 },
+  { ad: "Özbekistan", varsayilanGun: 90 },
+  { ad: "Pakistan", varsayilanGun: 90 },
+  { ad: "Polonya", varsayilanGun: 90 },
+  { ad: "Portekiz", varsayilanGun: 90 },
+  { ad: "Romanya", varsayilanGun: 90 },
+  { ad: "Rusya", varsayilanGun: 90 },
+  { ad: "Sırbistan", varsayilanGun: 90 },
+  { ad: "Singapur", varsayilanGun: 90 },
+  { ad: "Slovakya", varsayilanGun: 90 },
+  { ad: "Slovenya", varsayilanGun: 90 },
+  { ad: "Suudi Arabistan", varsayilanGun: 90 },
+  { ad: "Suriye", varsayilanGun: 90 },
+  { ad: "Şili", varsayilanGun: 90 },
+  { ad: "Tacikistan", varsayilanGun: 90 },
+  { ad: "Tayland", varsayilanGun: 30 },
+  { ad: "Tunus", varsayilanGun: 90 },
+  { ad: "Türkmenistan", varsayilanGun: 30 },
+  { ad: "Ukrayna", varsayilanGun: 90 },
+  { ad: "Umman", varsayilanGun: 90 },
+  { ad: "Ürdün", varsayilanGun: 90 },
+  { ad: "Venezuela", varsayilanGun: 90 },
+  { ad: "Vietnam", varsayilanGun: 30 },
+  { ad: "Yemen", varsayilanGun: 90 },
+  { ad: "Yunanistan", varsayilanGun: 90 },
+  { ad: "Diğer Ülke", varsayilanGun: 90 }
+];
+
+const EVRAK_GRUPLARI = [
+  {
+    id: "pasaport",
+    baslik: "Pasaport ve Seyahat Belgeleri",
+    maddeler: [
+      "Pasaport geçerlilik süresinin kontrol edilmesi",
+      "Vize veya vize muafiyeti koşullarının doğrulanması",
+      "Belge üzerinde tahrifat / sahtecilik şüphesi kontrolü",
+      "Giriş-çıkış mühürleri ile sistem kayıtlarının karşılaştırılması"
+    ]
+  },
+  {
+    id: "izin",
+    baslik: "İzin, Davet ve Karar Evrakları",
+    maddeler: [
+      "İkamet veya çalışma izni belgesinin geçerlilik kontrolü",
+      "Ön izin / istizan yazılarının incelenmesi",
+      "Mahkeme veya idari mercilerce verilen karar evraklarının kontrolü",
+      "Tercüme / noter onayı gerektiren belgelerin doğrulanması"
+    ]
+  },
+  {
+    id: "ceza_evrak",
+    baslik: "Ceza, Harç ve Tahsilat Belgeleri",
+    maddeler: [
+      "İdari para cezası tahakkuk tutarının hesaplanması ve kontrolü",
+      "Tahsilat makbuzu / dekont bilgilerinin kayıtla eşleştirilmesi",
+      "Varsa devletçe karşılanan seyahat gideri borcunun sorgulanması",
+      "Harç muafiyeti veya özel durum belgelerinin incelenmesi"
+    ]
+  },
+  {
+    id: "tutanak",
+    baslik: "Tutanak ve Teslim Formları",
+    maddeler: [
+      "İşlem tutanağının eksiksiz doldurulması ve imzalanması",
+      "Tebliğ / tebellüğ belgesinin ilgiliye verilmesi",
+      "INAD veya refakat teslim formlarının hazırlanması",
+      "Vardiya devir kayıtlarına işlem notunun işlenmesi"
+    ]
+  }
+];
+
+let users = [];
+let tahditler = [];
+let evrakDurum = {};
+let ulkelerListesi = [];
+let aktif = null;
+
+let aktifSayfa = 'anasayfa';
+let kullaniciFiltre = 'Bekliyor';
+let kapiFiltre = 'Tümü';
+let tahditFiltre = 'Tümü';
+let tahditArama = '';
+let sistemUlkeArama = '';
+let islemKayitlari = [];
+let islemFiltreTur = 'Tümü';
+let islemArama = '';
+
+function safeParse(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function kaydetUsers() {
+  try {
+    localStorage.setItem('hk_users', JSON.stringify(users));
+  } catch (e) {}
+}
+
+function kaydetTahditler() {
+  try {
+    localStorage.setItem('hk_tahditler', JSON.stringify(tahditler));
+  } catch (e) {}
+}
+
+function kaydetEvrakDurum() {
+  try {
+    localStorage.setItem('hk_evrak_durum', JSON.stringify(evrakDurum));
+  } catch (e) {}
+}
+
+function kaydetUlkeler() {
+  try {
+    localStorage.setItem('hk_ulkeler', JSON.stringify(ulkelerListesi));
+  } catch (e) {}
+}
+
+function adminMi(user) {
+  return Boolean(
+    user &&
+    user.rol === 'admin' &&
+    user.sicil === ADMIN_SICIL &&
+    user.mail &&
+    user.mail.toLowerCase() === ADMIN_MAIL.toLowerCase()
+  );
+}
+
+function kaydetIslemKayitlari() {
+  try {
+    localStorage.setItem('hk_islem_kayitlari', JSON.stringify(islemKayitlari));
+  } catch (e) {}
+}
+
+function islemKaydet(tur, detay, ekstra = {}) {
+  const yapanAd = aktif ? aktif.ad : 'Misafir / Giriş Yapılmamış';
+  const yapanSicil = aktif ? aktif.sicil : '-';
+  const yapanRol = aktif ? (adminMi(aktif) ? 'ADMIN' : 'ÖĞRENCİ') : 'MİSAFİR';
+  const yapanKapi = (aktif && aktif.kapi) ? aktif.kapi : 'Belirtilmemiş / Genel';
+
+  const ihlalGun = Number(ekstra.ihlalGun || 0);
+  const cezaYazildi = Boolean(ekstra.cezaYazildi);
+  const gunlukUsd = Number(sistemAyarlari.gunlukCezaUsd || 0);
+  const usdKur = Number(sistemAyarlari.usdKuru || 0);
+  const hesaplananUsd = cezaYazildi && gunlukUsd > 0 ? +(ihlalGun * gunlukUsd).toFixed(2) : 0;
+  const hesaplananTry = cezaYazildi && gunlukUsd > 0 && usdKur > 0 ? +(hesaplananUsd * usdKur).toFixed(2) : 0;
+
+  islemKayitlari.unshift({
+    id: 'log_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+    tarih: new Date().toLocaleString('tr-TR'),
+    kullaniciAd: yapanAd,
+    kullaniciSicil: yapanSicil,
+    kullaniciRol: yapanRol,
+    kapi: yapanKapi,
+    tur: tur || 'sistem',
+    detay: detay || '',
+    cezaYazildi,
+    ihlalGun,
+    tutarUsd: hesaplananUsd,
+    tutarTry: hesaplananTry
+  });
+
+  if (islemKayitlari.length > 500) {
+    islemKayitlari = islemKayitlari.slice(0, 500);
+  }
+  kaydetIslemKayitlari();
+}
+
+function islemKayitlariniTemizle() {
+  if (!confirm('Tüm işlem geçmişi ve ceza istatistik kayıtlarını silmek istediğinize emin misiniz?')) return;
+  islemKayitlari = [];
+  kaydetIslemKayitlari();
+  sayfaAc('sistem', document.getElementById('mSistem'));
+}
+
+function sistemIstatistikVeLogHTML() {
+  const tumLoglar = Array.isArray(islemKayitlari) ? islemKayitlari : [];
+  const sonIslem = tumLoglar.length ? tumLoglar[0] : null;
+  const cezaLoglari = tumLoglar.filter(x => x.cezaYazildi);
+  const toplamCezaAdedi = cezaLoglari.length;
+  const toplamIhlalGun = cezaLoglari.reduce((acc, x) => acc + (Number(x.ihlalGun) || 0), 0);
+  const toplamTutarUsd = +cezaLoglari.reduce((acc, x) => acc + (Number(x.tutarUsd) || 0), 0).toFixed(2);
+  const toplamTutarTry = +cezaLoglari.reduce((acc, x) => acc + (Number(x.tutarTry) || 0), 0).toFixed(2);
+
+  const kapiOzetMap = {};
+  tumLoglar.forEach(item => {
+    const k = item.kapi || 'Belirtilmemiş / Genel';
+    if (!kapiOzetMap[k]) {
+      kapiOzetMap[k] = { kapi: k, cezaAdedi: 0, ihlalGun: 0, islemAdedi: 0, tutarUsd: 0, tutarTry: 0 };
+    }
+    kapiOzetMap[k].islemAdedi += 1;
+    if (item.cezaYazildi) {
+      kapiOzetMap[k].cezaAdedi += 1;
+      kapiOzetMap[k].ihlalGun += (Number(item.ihlalGun) || 0);
+      kapiOzetMap[k].tutarUsd = +(kapiOzetMap[k].tutarUsd + (Number(item.tutarUsd) || 0)).toFixed(2);
+      kapiOzetMap[k].tutarTry = +(kapiOzetMap[k].tutarTry + (Number(item.tutarTry) || 0)).toFixed(2);
+    }
+  });
+
+  const kapiSirali = Object.values(kapiOzetMap).sort((a, b) => b.cezaAdedi - a.cezaAdedi || b.islemAdedi - a.islemAdedi);
+
+  const filtreTurleri = [
+    { key: 'Tümü', label: 'Tümü' },
+    { key: 'ceza', label: 'Ceza' },
+    { key: 'tahdit', label: 'Tahdit' },
+    { key: 'ulke', label: 'Ülke' },
+    { key: 'kullanici', label: 'Kullanıcı' },
+    { key: 'sistem', label: 'Sistem' },
+    { key: 'oturum', label: 'Oturum' }
+  ];
+
+  const aramaKucuk = (islemArama || '').toLowerCase().trim();
+  const filtreliLoglar = tumLoglar.filter(item => {
+    const turOk = (islemFiltreTur === 'Tümü' || item.tur === islemFiltreTur);
+    const metin = `${item.kullaniciAd} ${item.kullaniciSicil} ${item.kapi} ${item.detay} ${item.tarih} ${item.tur}`.toLowerCase();
+    const araOk = (!aramaKucuk || metin.includes(aramaKucuk));
+    return turOk && araOk;
+  });
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">📊 İşlem ve Ceza İstatistikleri</h3>
+          <p class="small" style="margin:6px 0 0">Hava / hudut kapılarına göre yazılan ceza sayıları, son işlem yapan kullanıcı ve toplam ceza miktarı.</p>
+        </div>
+        <button class="btnNo" onclick="islemKayitlariniTemizle()">Kayıtları Sıfırla</button>
+      </div>
+
+      <div class="grid3" style="margin-top:16px">
+        <div class="card" style="margin-top:0;background:#FFF5F5;border-color:#F0B8B8">
+          <div class="small">Toplam Yazılan Ceza Adedi</div>
+          <b style="font-size:26px;color:#D32F2F">${toplamCezaAdedi}</b>
+          <div class="small" style="margin-top:4px">Toplam ihlal süresi: <b>${toplamIhlalGun} gün</b></div>
+        </div>
+        <div class="card" style="margin-top:0;background:#FFF8E7;border-color:#F3D488">
+          <div class="small">Toplam Yazılan Cezaların Miktarı</div>
+          <b style="font-size:22px;color:#5E4712">${toplamIhlalGun} Gün İhlal</b>
+          <div class="small" style="margin-top:4px">
+            ${toplamTutarUsd > 0
+              ? `Tutar: <b>$${toplamTutarUsd}</b>${toplamTutarTry > 0 ? ` / <b>${toplamTutarTry} TRY</b>` : ''}`
+              : `Günlük ceza bedeli (Sistem → Döviz/Fiyat): <b>$${Number(sistemAyarlari.gunlukCezaUsd || 0)}</b>`
+            }
+          </div>
+        </div>
+        <div class="card" style="margin-top:0;background:#E8F0FE;border-color:#C7DCFF">
+          <div class="small">En Son İşlem Yapan Kullanıcı</div>
+          ${sonIslem ? `
+            <b style="font-size:17px;color:#0B3D91;display:block;margin-top:4px">${escapeHtml(sonIslem.kullaniciAd)} (${escapeHtml(sonIslem.kullaniciSicil)})</b>
+            <div class="small" style="margin-top:4px">${escapeHtml(sonIslem.tarih)} • ${escapeHtml(sonIslem.kapi)}</div>
+          ` : `
+            <b style="font-size:16px;color:#0B3D91;display:block;margin-top:4px">Henüz işlem yok</b>
+            <div class="small" style="margin-top:4px">İşlem yapıldıkça burada görünür.</div>
+          `}
+        </div>
+      </div>
+
+      <h4 style="margin:20px 0 8px;font-size:15px;color:#0B3D91">🛫 Hava / Hudut Kapısı Bazında Ceza ve İşlem Dağılımı</h4>
+      ${kapiSirali.length ? `
+        <div style="overflow-x:auto;border:1px solid #ECE9E0;border-radius:14px">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="background:#F8F7F2;text-align:left">
+                <th style="padding:10px;border-bottom:1px solid #E9E6DD">Hava / Hudut Kapısı</th>
+                <th style="padding:10px;border-bottom:1px solid #E9E6DD">Yazılan Ceza Adedi</th>
+                <th style="padding:10px;border-bottom:1px solid #E9E6DD">Toplam İhlal Gün</th>
+                <th style="padding:10px;border-bottom:1px solid #E9E6DD">Hesaplanan Tutar</th>
+                <th style="padding:10px;border-bottom:1px solid #E9E6DD">Toplam İşlem</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${kapiSirali.map(row => `
+                <tr>
+                  <td style="padding:10px;border-bottom:1px solid #EEE"><b>${escapeHtml(row.kapi)}</b></td>
+                  <td style="padding:10px;border-bottom:1px solid #EEE"><span class="${row.cezaAdedi > 0 ? 'durumRed' : 'kapiEtiket'}" style="margin-top:0">${row.cezaAdedi} Ceza</span></td>
+                  <td style="padding:10px;border-bottom:1px solid #EEE">${row.ihlalGun} Gün</td>
+                  <td style="padding:10px;border-bottom:1px solid #EEE">${row.tutarUsd > 0 ? `$${row.tutarUsd}${row.tutarTry > 0 ? ` (${row.tutarTry} TRY)` : '-'}` : '-'}</td>
+                  <td style="padding:10px;border-bottom:1px solid #EEE">${row.islemAdedi}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : `<div class="bosDurum"><b>Henüz kapı bazlı işlem kaydı bulunmuyor.</b></div>`}
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">🕵️ Kullanıcı İşlem Geçmişi (Kim Ne İşlem Yaptı?)</h3>
+      <p class="small" style="margin:6px 0 0">Kullanıcıların yaptığı ceza hesaplama, tahdit, ülke, kullanıcı ve sistem işlemlerini zaman ve kapı bilgisiyle takip edin.</p>
+
+      <div class="grid2" style="margin-top:12px">
+        <div>
+          <label>KULLANICI, KAPI VEYA İŞLEM ARA</label>
+          <input id="sys_islem_ara" value="${escapeHtml(islemArama)}" placeholder="Örn: 0000, İstanbul Havalimanı, ceza, Almanya..." oninput="islemArama=this.value;document.getElementById('sysIslemTabloKutu').innerHTML=sistemIslemTablosuHTML(islemKayitlari, islemFiltreTur, islemArama)">
+        </div>
+        <div>
+          <label>İŞLEM TÜRÜ FİLTRESİ</label>
+          <div class="filtreSatir" style="margin-top:6px">
+            ${filtreTurleri.map(f => `
+              <button class="filtreBtn ${islemFiltreTur === f.key ? 'active' : ''}" onclick="islemFiltreTur='${f.key}';sayfaAc('sistem',document.getElementById('mSistem'))">${f.label}</button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div id="sysIslemTabloKutu">${sistemIslemTablosuHTML(tumLoglar, islemFiltreTur, islemArama)}</div>
+    </div>
+  `;
+}
+
+function sistemIslemTablosuHTML(tumLoglar, filtreTur, arama) {
+  const aramaKucuk = (arama || '').toLowerCase().trim();
+  const liste = (tumLoglar || []).filter(item => {
+    const turOk = (filtreTur === 'Tümü' || item.tur === filtreTur);
+    const metin = `${item.kullaniciAd} ${item.kullaniciSicil} ${item.kapi} ${item.detay} ${item.tarih} ${item.tur}`.toLowerCase();
+    const araOk = (!aramaKucuk || metin.includes(aramaKucuk));
+    return turOk && araOk;
+  });
+
+  const turRozetHTML = (tur) => {
+    const map = {
+      ceza: '<span class="durumRed">CEZA</span>',
+      tahdit: '<span class="rolAdmin">TAHDİT</span>',
+      ulke: '<span class="rolOgrenci">ÜLKE</span>',
+      kullanici: '<span class="durumOnayli">KULLANICI</span>',
+      sistem: '<span class="kapiEtiket" style="margin-top:0">SİSTEM</span>',
+      oturum: '<span class="kapiEtiket" style="margin-top:0">OTURUM</span>'
+    };
+    return map[tur] || `<span class="kapiEtiket" style="margin-top:0">${escapeHtml(tur)}</span>`;
+  };
+
+  if (!liste.length) {
+    return `<div class="bosDurum" style="margin-top:12px"><b>Filtreye uygun işlem kaydı bulunamadı.</b></div>`;
+  }
+
+  return `
+    <div style="overflow-x:auto;margin-top:12px;max-height:420px;overflow-y:auto;border:1px solid #ECE9E0;border-radius:14px">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#F8F7F2;text-align:left;position:sticky;top:0">
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Tarih / Saat</th>
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Kullanıcı (Sicil)</th>
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Hava / Hudut Kapısı</th>
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Tür</th>
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Yapılan İşlem Detayı</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${liste.map(item => `
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #EEE;white-space:nowrap">${escapeHtml(item.tarih)}</td>
+              <td style="padding:10px;border-bottom:1px solid #EEE"><b>${escapeHtml(item.kullaniciAd)}</b> <span class="small">(${escapeHtml(item.kullaniciSicil)})</span></td>
+              <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(item.kapi)}</td>
+              <td style="padding:10px;border-bottom:1px solid #EEE">${turRozetHTML(item.tur)}</td>
+              <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(item.detay)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// SİSTEM AYARLARI (DÖVİZ, FİYATLAR, GÜNCELLEMELER & HIZLANDIRMA)
+const VARSAYILAN_SISTEM = {
+  usdKuru: 35.00,
+  eurKuru: 38.00,
+  gunlukCezaUsd: 0,
+  defterBedeliTry: 0,
+  sonGuncellemeNotu: "İlk sistem kurulumu tamamlandı.",
+  sonGuncellemeTarihi: new Date().toLocaleString('tr-TR')
+};
+
+let sistemAyarlari = safeParse('hk_sistem_ayarlari', { ...VARSAYILAN_SISTEM });
+if (!sistemAyarlari || typeof sistemAyarlari !== 'object') {
+  sistemAyarlari = { ...VARSAYILAN_SISTEM };
+}
+
+function kaydetSistemAyarlari() {
+  try {
+    localStorage.setItem('hk_sistem_ayarlari', JSON.stringify(sistemAyarlari));
+  } catch (e) {}
+}
+
+function sistemAyarlariniKaydet() {
+  const usd = parseFloat(document.getElementById('sys_usd').value) || 0;
+  const eur = parseFloat(document.getElementById('sys_eur').value) || 0;
+  const gunlukUsd = parseFloat(document.getElementById('sys_gunluk_usd').value) || 0;
+  const defterTry = parseFloat(document.getElementById('sys_defter_try').value) || 0;
+  const not = document.getElementById('sys_not').value.trim();
+
+  sistemAyarlari = {
+    usdKuru: usd,
+    eurKuru: eur,
+    gunlukCezaUsd: gunlukUsd,
+    defterBedeliTry: defterTry,
+    sonGuncellemeNotu: not || sistemAyarlari.sonGuncellemeNotu,
+    sonGuncellemeTarihi: new Date().toLocaleString('tr-TR')
+  };
+  kaydetSistemAyarlari();
+  islemKaydet('sistem', `Sistem/kur ayarları güncellendi (USD: ${usd}, EUR: ${eur}, Günlük USD: ${gunlukUsd}, Defter TRY: ${defterTry})`);
+
+  const msg = document.getElementById('sys_mesaj');
+  if (msg) {
+    msg.style.color = '#1B7A3D';
+    msg.textContent = '✅ Sistem ayarları ve döviz kurları kaydedildi (' + sistemAyarlari.sonGuncellemeTarihi + ').';
+  }
+}
+
+function sistemHizlandirVeYenile() {
+  users = safeParse('hk_users', users);
+  tahditler = safeParse('hk_tahditler', tahditler);
+  evrakDurum = safeParse('hk_evrak_durum', evrakDurum);
+  ulkelerListesi = safeParse('hk_ulkeler', ulkelerListesi);
+  sistemAyarlari = safeParse('hk_sistem_ayarlari', sistemAyarlari);
+  islemKayitlari = safeParse('hk_islem_kayitlari', islemKayitlari);
+  islemKaydet('sistem', 'Bellek yenilendi ve yerel kayıtlar senkronize edildi');
+  rozetGuncelle();
+  const msg = document.getElementById('sys_hiz_mesaj');
+  if (msg) {
+    msg.style.color = '#1B7A3D';
+    msg.textContent = '⚡ Bellek yenilendi ve tüm kayıtlar senkronize edildi (' + new Date().toLocaleTimeString('tr-TR') + ').';
+  }
+}
+
+// ÜLKE YÖNETİMİ (EKLEME, DÜZENLEME, SİLME)
+function ulkeEkle() {
+  const adInput = document.getElementById('sys_ulke_ad');
+  const gunInput = document.getElementById('sys_ulke_gun');
+  const msg = document.getElementById('sys_ulke_mesaj');
+  const ad = adInput ? adInput.value.trim() : '';
+  const gun = Math.max(1, parseInt(gunInput ? gunInput.value : '90', 10) || 90);
+
+  if (!ad) {
+    if (msg) {
+      msg.style.color = '#D32F2F';
+      msg.textContent = 'Lütfen eklenecek ülke adını girin.';
+    }
+    return;
+  }
+
+  if (ulkelerListesi.some(u => u.ad.toLowerCase() === ad.toLowerCase())) {
+    if (msg) {
+      msg.style.color = '#D32F2F';
+      msg.textContent = 'Bu ülke zaten listede kayıtlı.';
+    }
+    return;
+  }
+
+  ulkelerListesi.push({ ad, varsayilanGun: gun });
+  kaydetUlkeler();
+  islemKaydet('ulke', `Yeni ülke eklendi: ${ad} (${gun} gün)`);
+  sayfaAc('sistem', document.getElementById('mSistem'));
+}
+
+function ulkeDuzenle(index) {
+  const mevcut = ulkelerListesi[index];
+  if (!mevcut) return;
+
+  const yeniAd = prompt('Ülke adını düzenleyin:', mevcut.ad);
+  if (yeniAd === null) return;
+  const temizAd = yeniAd.trim();
+  if (!temizAd) {
+    alert('Ülke adı boş olamaz.');
+    return;
+  }
+
+  const yeniGunStr = prompt('Varsayılan kalış süresi (gün):', String(mevcut.varsayilanGun || 90));
+  if (yeniGunStr === null) return;
+  const yeniGun = Math.max(1, parseInt(yeniGunStr, 10) || mevcut.varsayilanGun || 90);
+
+  ulkelerListesi[index] = { ad: temizAd, varsayilanGun: yeniGun };
+  kaydetUlkeler();
+  islemKaydet('ulke', `Ülke düzenlendi: ${mevcut.ad} → ${temizAd} (${yeniGun} gün)`);
+  sayfaAc('sistem', document.getElementById('mSistem'));
+}
+
+function ulkeSil(index) {
+  const mevcut = ulkelerListesi[index];
+  if (!mevcut) return;
+  if (!confirm(`"${mevcut.ad}" ülkesini listeden kaldırmak istediğinize emin misiniz?`)) return;
+  ulkelerListesi.splice(index, 1);
+  kaydetUlkeler();
+  islemKaydet('ulke', `Ülke kaldırıldı: ${mevcut.ad}`);
+  sayfaAc('sistem', document.getElementById('mSistem'));
+}
+
+function ulkeleriVarsayilanaDondur() {
+  if (!confirm('Ülke listesini varsayılan haline döndürmek istediğinize emin misiniz?')) return;
+  ulkelerListesi = VARSAYILAN_ULKELER.map(u => ({ ...u }));
+  kaydetUlkeler();
+  islemKaydet('ulke', 'Ülke listesi varsayılan haline döndürüldü');
+  sayfaAc('sistem', document.getElementById('mSistem'));
+}
+
+function sistemUlkeTablosuHTML() {
+  const arama = (sistemUlkeArama || '').toLowerCase().trim();
+  const satirlar = ulkelerListesi
+    .map((u, idx) => ({ ...u, idx }))
+    .filter(u => !arama || u.ad.toLowerCase().includes(arama) || String(u.varsayilanGun).includes(arama));
+
+  if (!satirlar.length) {
+    return `<div class="bosDurum" style="margin-top:12px"><b>Aramaya uygun ülke bulunamadı.</b></div>`;
+  }
+
+  return `
+    <div style="overflow-x:auto;margin-top:12px;max-height:380px;overflow-y:auto;border:1px solid #ECE9E0;border-radius:14px">
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#F8F7F2;text-align:left;position:sticky;top:0">
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Ülke Adı</th>
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD">Varsayılan Süre</th>
+            <th style="padding:10px;border-bottom:1px solid #E9E6DD;text-align:right">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${satirlar.map(u => `
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #EEE"><b>${escapeHtml(u.ad)}</b></td>
+              <td style="padding:10px;border-bottom:1px solid #EEE"><span class="rolOgrenci">${escapeHtml(u.varsayilanGun)} Gün</span></td>
+              <td style="padding:10px;border-bottom:1px solid #EEE;text-align:right;white-space:nowrap">
+                <button class="filtreBtn" style="padding:6px 12px;font-size:12px" onclick="ulkeDuzenle(${u.idx})">Düzenle</button>
+                <button class="btnNo" onclick="ulkeSil(${u.idx})">Kaldır</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function sistemSayfasiHTML() {
+  const tumUyeler = users.slice();
+  const ogrenciler = tumUyeler.filter(u => u.rol !== 'admin');
+  const onayli = ogrenciler.filter(u => u.durum === 'Onaylı').length;
+  const bekleyen = ogrenciler.filter(u => u.durum === 'Bekliyor').length;
+  const red = ogrenciler.filter(u => u.durum === 'Reddedildi').length;
+
+  return `
+    <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div>
+          <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">⚙️ Sistem Yönetim Paneli</h2>
+          <p class="small" style="margin:6px 0 0">Bu bölümden ülkeleri ekleyebilir, düzenleyebilir veya kaldırabilir; döviz/fiyat ayarlarını ve kullanıcı kayıtlarını yönetebilirsiniz.</p>
+        </div>
+        <span class="rolAdmin">Sistem Ayarları</span>
+      </div>
+
+      <div class="grid3" style="margin-top:16px">
+        <div class="card" style="margin-top:0;background:#E8F0FE">
+          <div class="small">Toplam Kayıtlı Kullanıcı</div>
+          <b style="font-size:26px;color:#0B3D91">${tumUyeler.length}</b>
+        </div>
+        <div class="card" style="margin-top:0;background:#EEF8F1">
+          <div class="small">Onaylı / Bekleyen</div>
+          <b style="font-size:26px;color:#1B7A3D">${onayli} <span style="font-size:15px;color:#8A6D2B">/ ${bekleyen}</span></b>
+        </div>
+        <div class="card" style="margin-top:0;background:#FEF2F2">
+          <div class="small">Kayıtlı Ülke Sayısı</div>
+          <b style="font-size:26px;color:#0B3D91">${ulkelerListesi.length} <span style="font-size:13px;color:#D32F2F">(${red} red)</span></b>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">🌍 Ülke Yönetimi (Ekle / Düzenle / Kaldır)</h3>
+          <p class="small" style="margin:6px 0 0">Burada yapılan değişiklikler Ceza Hesaplama bölümündeki ülke listesine doğrudan yansır.</p>
+        </div>
+        <button class="filtreBtn" onclick="ulkeleriVarsayilanaDondur()">Varsayılan Ülkelere Dön</button>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <div>
+          <label>YENİ ÜLKE ADI *</label>
+          <input id="sys_ulke_ad" placeholder="Örn: Brezilya veya Hırvatistan">
+        </div>
+        <div>
+          <label>VARSAYILAN KALIŞ SÜRESİ (GÜN)</label>
+          <input id="sys_ulke_gun" type="number" min="1" value="90">
+        </div>
+      </div>
+      <button class="btn" onclick="ulkeEkle()">+ Ülke Ekle →</button>
+      <p id="sys_ulke_mesaj" class="small" style="text-align:center;margin-top:8px"></p>
+
+      <label>ÜLKELERDE ARA</label>
+      <input id="sys_ulke_ara" value="${escapeHtml(sistemUlkeArama)}" placeholder="Ülke adı yazarak filtrele..." oninput="sistemUlkeArama=this.value;document.getElementById('sysUlkeTabloKutu').innerHTML=sistemUlkeTablosuHTML()">
+      <div id="sysUlkeTabloKutu">${sistemUlkeTablosuHTML()}</div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">💱 Döviz Kuru ve Ceza / Fiyat Güncellemeleri</h3>
+      <p class="small" style="margin:6px 0 0">Buradan girdiğin kurlar ve tutarlar doğrudan <code>hk_sistem_ayarlari</code> altında saklanır. Son güncelleme: <b>${escapeHtml(sistemAyarlari.sonGuncellemeTarihi || '-')}</b></p>
+      <div class="grid2">
+        <div>
+          <label>DOLAR KURU (USD / TRY)</label>
+          <input id="sys_usd" type="number" step="0.01" value="${sistemAyarlari.usdKuru}">
+        </div>
+        <div>
+          <label>EURO KURU (EUR / TRY)</label>
+          <input id="sys_eur" type="number" step="0.01" value="${sistemAyarlari.eurKuru}">
+        </div>
+        <div>
+          <label>GÜNLÜK / TEMEL CEZA TUTARI (USD)</label>
+          <input id="sys_gunluk_usd" type="number" step="0.01" value="${sistemAyarlari.gunlukCezaUsd}">
+        </div>
+        <div>
+          <label>DEFTER / HARÇ BEDELİ (TRY)</label>
+          <input id="sys_defter_try" type="number" step="0.01" value="${sistemAyarlari.defterBedeliTry}">
+        </div>
+      </div>
+      <label>GÜNCELLEME NOTU</label>
+      <input id="sys_not" value="${escapeHtml(sistemAyarlari.sonGuncellemeNotu || '')}" placeholder="Örn: 2026 yılı ceza ve kur güncellemesi yapıldı">
+      <button class="btn" onclick="sistemAyarlariniKaydet()">Ayarları ve Kurları Kaydet →</button>
+      <p id="sys_mesaj" class="small" style="text-align:center;margin-top:8px"></p>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">⚡ Performans ve Hızlandırma</h3>
+      <p class="small" style="margin:6px 0 0">Tüm yerel kayıtları yeniden senkronize eder ve arayüzü hızlı tutar.</p>
+      <button class="btnMaviSolid" style="margin-top:12px" onclick="sistemHizlandirVeYenile()">Belleği Yenile & Senkronize Et</button>
+      <p id="sys_hiz_mesaj" class="small" style="margin-top:8px"></p>
+    </div>
+
+    ${sistemIstatistikVeLogHTML()}
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:0">👥 Tüm Kullanıcılar (${tumUyeler.length})</h3>
+        <button class="filtreBtn" onclick="sayfaAc('kullanicilar',document.getElementById('menuKullanicilar'))">Detaylı Kullanıcı Yönetimine Git →</button>
+      </div>
+      <div style="overflow-x:auto;margin-top:12px">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead>
+            <tr style="background:#F8F7F2;text-align:left">
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD">Ad Soyad</th>
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD">Sicil / No</th>
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD">E-posta</th>
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD">Hudut Kapısı</th>
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD">Durum</th>
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD">Kayıt Tarihi</th>
+              <th style="padding:10px;border-bottom:1px solid #E9E6DD;text-align:right">İşlem</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tumUyeler.map(u => `
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid #EEE"><b>${escapeHtml(u.ad)}</b> ${u.rol === 'admin' ? '<span class="rolAdmin">ADMIN</span>' : ''}</td>
+                <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(u.sicil)}</td>
+                <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(u.mail)}</td>
+                <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(u.kapi || '-')}</td>
+                <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(u.durum)}</td>
+                <td style="padding:10px;border-bottom:1px solid #EEE">${escapeHtml(u.tarih || '-')}</td>
+                <td style="padding:10px;border-bottom:1px solid #EEE;text-align:right">
+                  ${u.sicil !== ADMIN_SICIL
+                    ? `<button class="btnNo" onclick="kullaniciSil('${escapeHtml(u.sicil)}')">Sil</button>`
+                    : `<span class="small">-</span>`
+                  }
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// Başlangıç verilerini yükle
+users = safeParse('hk_users', []);
+if (!Array.isArray(users)) users = [];
+
+const VARSAYILAN_TAHDITLER = [
+  { id: 'tk_ç_101', kod: 'Ç-101', grup: 'Giriş Yasağı (Ç)', sure: '3 Ay', baslik: 'Vize / İkamet / Çalışma İzni İhlali (3 Ay Süreyle Giriş Yasağı)', aciklama: 'Vize, vize muafiyeti, çalışma izni, çalışma izni muafiyeti veya ikamet izni süresini 10 günden (hariç) 3 aya kadar ihlal edenlerden sınır dışı kararı alınanlar veya para cezasını ödemeden kendiliğinden çıkanlar ile 3 aydan (dahil) 6 aya kadar ihlal edip sınır dışı kararı olmadan kendiliğinden gelen ve para cezasını ödeyenlere uygulanır. Ayrıca ikamet şartlı giriş yapıp 10 gün içinde başvurmayan veya başvurusu sonuçlanmadan çıkanların 10 güne kadar (10 gün dahil) ihlallerinde uygulanır. 3 aya kadar ihlalde tanınan sürede (terke davet) veya sınır dışı kararı alınmadan önce kendiliğinden gelip para cezasını ödeyenlere uygulanmaz; özel meşruhatlı vize ve ceza ödemesiyle sınır kapısınca kaldırılabilir.' },
+  { id: 'tk_ç_102', kod: 'Ç-102', grup: 'Giriş Yasağı (Ç)', sure: '6 Ay', baslik: 'Vize / İkamet / Çalışma İzni İhlali (6 Ay Süreyle Giriş Yasağı)', aciklama: 'Vize, vize muafiyeti, çalışma izni, çalışma izni muafiyeti veya ikamet izni ihlalinde sınır dışı kararı alınan veya para cezasını ödemeden kendiliğinden çıkanlar için 3 ay (dahil) ile 6 ay arası ihlallerde; sınır dışı kararı olmadan kendiliğinden gelip para cezasını ödeyenler için ise 6 ay (dahil) ile 1 yıl arası ihlallerde uygulanır. Özel meşruhatlı vize ile gelindiğinde para cezası ödenirse sınır kapısınca kaldırılır.' },
+  { id: 'tk_ç_103', kod: 'Ç-103', grup: 'Giriş Yasağı (Ç)', sure: '1 Yıl', baslik: 'Vize / İkamet / Çalışma İzni İhlali (1 Yıl Süreyle Giriş Yasağı)', aciklama: 'Vize, vize muafiyeti, çalışma izni, çalışma izni muafiyeti veya ikamet izni ihlalinde sınır dışı kararı alınan veya para cezasını ödemeden kendiliğinden çıkanlar için 6 ay (dahil) ile 1 yıl arası ihlallerde; sınır dışı kararı olmadan kendiliğinden gelip para cezasını ödeyenler için ise 1 yıl (dahil) ile 2 yıl arası ihlallerde uygulanır. Özel meşruhatlı vize ile gelindiğinde para cezası ödenirse sınır kapısınca kaldırılır.' },
+  { id: 'tk_ç_104', kod: 'Ç-104', grup: 'Giriş Yasağı (Ç)', sure: '2 Yıl', baslik: 'Vize / İkamet / Çalışma İzni İhlali (2 Yıl Süreyle Giriş Yasağı)', aciklama: 'Vize, vize muafiyeti, çalışma izni, çalışma izni muafiyeti veya ikamet izni ihlalinde sınır dışı kararı alınan veya para cezasını ödemeden kendiliğinden çıkanlar için 1 yıl (dahil) ile 2 yıl arası ihlallerde; sınır dışı kararı olmadan kendiliğinden gelip para cezasını ödeyenler için ise 2 yıl (dahil) ile 3 yıl arası ihlallerde uygulanır. Özel meşruhatlı vize ile gelindiğinde para cezası ödenirse sınır kapısınca kaldırılır.' },
+  { id: 'tk_ç_105', kod: 'Ç-105', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Vize / İkamet / Çalışma İzni İhlali (5 Yıl Süreyle Giriş Yasağı)', aciklama: 'Vize, vize muafiyeti, çalışma izni, çalışma izni muafiyeti veya ikamet izni ihlalinde sınır dışı kararı alınan veya para cezasını ödemeden kendiliğinden çıkanlar için 2 yıldan (dahil) fazla ihlallerde; sınır dışı kararı olmadan kendiliğinden gelip para cezasını ödeyenler için ise 3 yıldan (dahil) fazla ihlallerde uygulanır. Özel meşruhatlı vize ile gelindiğinde para cezası ödenirse sınır kapısınca kaldırılır.' },
+  { id: 'tk_ç_113', kod: 'Ç-113', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Yasadışı Giriş-Çıkış Yapan veya Teşebbüs Eden Yabancılar', aciklama: 'Türkiye\'ye yasa dışı giriş-çıkış yapan veya yasa dışı giriş/çıkışa teşebbüs eden yabancılar hakkında 5 yıl süreyle giriş yasağı öngören koddur. Sınır dışı kararıyla çıkarılanlarda il müdürlüğü, kendiliğinden sınır kapısına gelenlerde ise sınır kapısı personeli tarafından girilir.' },
+  { id: 'tk_ç_114', kod: 'Ç-114', grup: 'Giriş Yasağı (Ç)', sure: '3 Yıl', baslik: 'Hakkında Adli İşlem Yapılan Yabancılar', aciklama: 'Herhangi bir suça karışması sebebiyle adli işlem yapılan ve vize, çalışma izni veya ikamet izni iptal edilen ya da sınır dışı etme kararıyla çıkışı sağlanan yabancılar hakkında il müdürlüklerince 3 yıl süreyle uygulanan giriş yasağıdır. Ç-115 girilen kişiye aynı zamanda Ç-114 girilmez.' },
+  { id: 'tk_ç_115', kod: 'Ç-115', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Cezaevinden Tahliye Olan Yabancılar', aciklama: 'Cezaevinden tahliye edilerek salıverilen ve tahliye sonrası sınır dışı etme kararıyla çıkışı sağlanan yabancılar hakkında il müdürlüklerince 5 yıl süreyle uygulanan giriş yasağıdır. Devam eden yargılamada beraat halinde bu suça bağlı tahdit kaldırılır; aynı anda Ç-114 girilmez.' },
+  { id: 'tk_ç_116', kod: 'Ç-116', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Geçimini Meşru Olmayan Yollardan Sağlayan Yabancılar', aciklama: 'Geçimini meşru olmayan yollardan sağladığı tespit edilip sınır dışı etme kararıyla çıkışı yaptırılan yabancılar hakkında il müdürlükleri tarafından 5 yıl süreyle uygulanan giriş yasağıdır.' },
+  { id: 'tk_ç_117', kod: 'Ç-117', grup: 'Giriş Yasağı (Ç)', sure: '1 Yıl', baslik: 'Çalışma İzni Olmadan Çalıştığı Tespit Edilen Yabancılar', aciklama: '6735 sayılı Uluslararası İşgücü Kanunu kapsamında çalışma izni veya çalışma izni muafiyeti olmadan çalıştığı tespit edilen ve sınır dışı kararıyla çıkışı sağlanan yabancılar hakkında il müdürlüklerince 1 yıl süreyle uygulanan giriş yasağıdır.' },
+  { id: 'tk_ç_118', kod: 'Ç-118', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Kamu Sağlığını Tehdit Eden Yabancılar', aciklama: 'Sağlık Bakanlığınca belirlenen kamu sağlığını tehdit eden bulaşıcı hastalık taşıdığı doktor raporuyla sabit olan ve sınır dışı kararıyla çıkışı sağlanan yabancılar hakkında il müdürlüklerince 5 yıl süreyle uygulanan koddur. Tam teşekküllü devlet hastanesinden bulaşıcı hastalık taşınmadığına dair rapor veya apostilli yurt dışı hastane raporu ibrazında kaldırılır.' },
+  { id: 'tk_ç_141', kod: 'Ç-141', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Uluslararası Güvenlik Açısından Sakıncalı Görülen', aciklama: 'Uluslararası terörizm faaliyetlerine doğrudan ya da dolaylı katıldığı/katılacağı, destek verdiği veya terörizm gerekçesiyle arandığı bildirilen yabancılar hakkında Başkanlıkça 5 yıl süreyle uygulanan giriş yasağıdır.' },
+  { id: 'tk_ç_149', kod: 'Ç-149', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Ülkeden Çıkışı Sağlanan YTS', aciklama: 'Yabancı terörist savaşçı (YTS) şüphelisi kapsamında olmaları sebebiyle alınan sınır dışı etme kararına istinaden ülkeden çıkışı sağlanan yabancılar hakkında il müdürlüklerince 5 yıl süreyle girilen koddur; tutanaklar ivedilikle Başkanlığa iletilir.' },
+  { id: 'tk_ç_150', kod: 'Ç-150', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Sahte Belge ile Giriş Çıkış Yapmak İsteyen Yabancılar', aciklama: 'Giriş, çıkış veya transit geçişte ya da vize/e-vize başvurusunda sahte/başkasına ait belge ibraz eden veya sahte bilgi giren yabancılar ile kimlik bilgileri sahte/başkasının ibraz ettiği orijinal belgede yer alan kişiler hakkında 5 yıl süreyle uygulanan koddur. Kimlik sahibinin kendi iradesi dışında gerçekleştiğini ikna edici kanıtla belgelemesi halinde kaldırılır.' },
+  { id: 'tk_ç_151', kod: 'Ç-151', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Göçmen Kaçakçılığı', aciklama: 'Göçmen kaçakçılığı suçu nedeniyle haklarında sınır dışı etme kararı alınarak çıkışı sağlanan yabancılar hakkında Başkanlık veya il müdürlüklerince 5 yıl süreyle uygulanan koddur. Başka suç/aranma yoksa ayrıca Ç-114 veya Ç-115 girilmez.' },
+  { id: 'tk_ç_152', kod: 'Ç-152', grup: 'Giriş Yasağı (Ç)', sure: '1 Yıl', baslik: 'Ülkeye Girişi İhtiyaten Engellenen Yabancılar', aciklama: 'Kamu düzeni veya kamu güvenliğini korumak amacıyla ülkeye girişi ihtiyaten engellenmesi gereken yabancılar hakkında Başkanlık tarafından 1 yıl süreyle uygulanan giriş yasağıdır.' },
+  { id: 'tk_ç_166', kod: 'Ç-166', grup: 'Giriş Yasağı (Ç)', sure: '1 Yıl', baslik: 'Girişini Haklı Nedene Dayandırmayan / Maddi İmkânı Bulunmayan', aciklama: '6458 sayılı Kanun\'un 15/1-(f) ve (g) bentleri kapsamında veya havalimanlarında görevli il müdürlüğü personelinin değerlendirmesiyle ülkeye girişi uygun görülmeyen yabancılar hakkında sınır kapısı personeli tarafından 1 yıl süreyle girilen koddur.' },
+  { id: 'tk_ç_179', kod: 'Ç-179', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Organ / Doku Ticareti', aciklama: 'Organ veya doku ticareti suçundan adli işlem gören ve sınır dışı etme kararıyla çıkışı sağlanan yabancılar hakkında il müdürlükleri tarafından 5 yıl süreyle uygulanan giriş yasağıdır.' },
+  { id: 'tk_ç_184', kod: 'Ç-184', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'Kamu Güvenliği Sebebiyle Kabul Edilemeyen Yolcu İşlemi Gören Yabancı', aciklama: 'Kabul edilemeyen yolcu kapsamına alınan yabancılardan risk analiz birimlerince çatışma bölgeleriyle bağlantılı olabileceği veya geçebileceği değerlendirilenler hakkında sınır kapısı personeli veya Başkanlıkça 5 yıl süreyle girilen koddur. Tutanaklar ivedilikle Başkanlığa iletilir ve Başkanlık talimatı olmadan resen kaldırılamaz.' },
+  { id: 'tk_ç_185', kod: 'Ç-185', grup: 'Giriş Yasağı (Ç)', sure: '5 Yıl', baslik: 'İnsan Ticareti', aciklama: 'İnsan ticareti suçuna istinaden sınır dışı etme kararı alınarak ülkeden çıkışı sağlanan yabancılar hakkında Başkanlık veya il müdürlüklerince 5 yıl süreyle uygulanan koddur. Başka suç/aranma yoksa ayrıca Ç-114 veya Ç-115 girilmez.' },
+  { id: 'tk_g_kodlari', kod: 'G-KODLARI', grup: 'Giriş Yasağı (G)', sure: 'Genelge / Süreli-Süresiz', baslik: 'Kamu Düzeni, Güvenliği veya Sağlığı Açısından Sakıncalı Yabancılar ("G" Kodları)', aciklama: 'Kamu düzeni, kamu güvenliği veya kamu sağlığı açısından Türkiye\'ye girmesinde sakınca bulunan yabancılar hakkında uygulanan kodlardır. Veri girişi ve kaldırma işlemleri yalnızca Başkanlıkça yapılır; sınır kapısına gelindiğinde girişe izin verilmeyip kabul edilemeyen yolcu işlemi yapılır ve tebligat düzenlenir. Başkanlık yazılı talimatıyla G kodu saklı kalmak kaydıyla süreli giriş izni verilebilir; Türk vatandaşı olduğu tespit edilirse Anayasa m.23 uyarınca görüş beklenmeksizin kaldırılıp Başkanlığa bilgi verilir.' },
+  { id: 'tk_n_95', kod: 'N-95', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Giriş Yasağı İhlalinin İdari Para Cezası', aciklama: '6458 sayılı Kanun\'un 9 uncu maddesi uyarınca haklarında giriş yasağı kararı bulunmasına rağmen Türkiye\'ye girebilmiş olanlardan idari para cezasını ödemeyenler hakkında il müdürlükleri veya sınır kapısı personeli tarafından girilen ön izin kodudur. Giriş yasağı yerine geçmeyip Başkanlık izni ve bilgisi dahilinde girişe ilişkindir; ödenmemiş idari para cezası halinde sınır kapısında ceza ödenirse resen kaldırılıp başkaca engel yoksa girişe izin verilir.' },
+  { id: 'tk_n_96', kod: 'N-96', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Tanınan Sürede Ülkemizden Çıkış Yapmamanın İdari Para Cezası', aciklama: 'Kanun\'un 56 ncı maddesi kapsamında Türkiye\'ye terke davet kararı alınanlardan kendilerine tanınan sürede çıkış yapmayanlara il müdürlükleri veya sınır kapısı personeli tarafından girilen ön izin kodudur. Ceza/alacak tahsil edilmeden girişte engel oluşturur; ödeme halinde başkaca sakınca yoksa sınır kapısınca kaldırılır.' },
+  { id: 'tk_n_97', kod: 'N-97', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Adres Beyanına İlişkin İdari Para Cezası', aciklama: 'Adres kayıt sistemine kayıtlı veya kalacağını beyan ettiği adresi yasal sürede bildirmeyen ya da gerçeğe aykırı beyanda bulunan (5490 sayılı Kanun m.50 ve m.68) veya ikamet adresinde bulunmayan/adres değişikliğini bildirmeyenlerden idari para cezasını ödemeyenlere il müdürlüklerince girilen ön izin kodudur.' },
+  { id: 'tk_n_119', kod: 'N-119', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: '6735 Sayılı Kanuna Göre İzinsiz Çalışmanın İdari Para Cezası', aciklama: '6735 sayılı Uluslararası İşgücü Kanunu uyarınca izinsiz çalışmaktan kaynaklanan idari para cezasını ödemediği bildirilen yabancılar hakkında il müdürlükleri tarafından girilen ön izin kodudur.' },
+  { id: 'tk_n_120', kod: 'N-120', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Vize / Vize Muafiyeti / Çalışma İzni / İkamet İzni İhlali Sebebiyle İdari Para Cezası', aciklama: 'Vize, vize muafiyeti, çalışma izni, çalışma izni muafiyeti veya ikamet izni ihlalinde 492 sayılı Harçlar Kanunu uyarınca (10 günlük tebliğ süresi ve yasal kalış bitiminden sonraki ilk 10 gün dahil) harcın bir kat fazlasını veya ilgili harç/para cezalarını ödemeyenlerden kendiliğinden çıkanlarda sınır kapısınca, sınır dışı edilenlerde il müdürlüğünce girilir; ayrıca ikamet ihlali harcını ödemeyene insani ikamet düzenlendiğinde de ilgili il müdürlüğünce girilir.' },
+  { id: 'tk_n_135', kod: 'N-135', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Yasadışı Giriş-Çıkış Yapmanın veya Teşebbüs Etmenin İdari Para Cezası', aciklama: 'Kanun\'un 5 inci maddesine aykırı biçimde Türkiye\'ye yasa dışı giren, yasa dışı çıkan veya bunlara teşebbüs eden yabancılardan idari para cezasını ödemeyenler hakkında il müdürlükleri veya sınır kapısı personeli tarafından girilen ön izin kodudur.' },
+  { id: 'tk_n_136', kod: 'N-136', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Sınır Dışı Seyahat Masrafı', aciklama: 'Sınır dışı işlemleri için seyahat masraflarının bir kısmı veya tamamı Başkanlıkça karşılanan yabancılar hakkında, masrafların tahsilinin takibi amacıyla il müdürlükleri tarafından girilen koddur. Merkezler arası sevk hariç ülkesine gidene kadar yapılan tüm seyahat harcamaları tutara dahil edilir.' },
+  { id: 'tk_n_168', kod: 'N-168', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: '102 nci Maddenin (ç) Bendine Muhalefetten Kaynaklı İdari Para Cezası', aciklama: '6458 sayılı Kanun\'un 102 nci maddesinin birinci fıkrasının (ç) bendi kapsamındaki işlemler sırasında kaçan yabancılar hakkında il müdürlükleri veya sınır kapısı personeli tarafından girilen ön izin kodudur.' },
+  { id: 'tk_n_169', kod: 'N-169', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Bakanlıkça Belirlenen İdari Yükümlülüklere Uymamaya İlişkin İdari Para Cezası', aciklama: 'Kanun\'un 102 nci maddesinin altıncı fıkrası kapsamında Bakanlıkça yürürlüğe konulan düzenlemelerdeki idari yükümlülüklere uymayanlara ilişkin il müdürlükleri veya sınır kapısı personeli tarafından girilen ön izin kodudur.' },
+  { id: 'tk_n_170', kod: 'N-170', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Kabahatler Kanunu, Amme Alacakları ve İlgili Kanunların İhlalinden Kaynaklı İdari Para Cezası ve Kamu Alacağı', aciklama: '5326 sayılı Kabahatler Kanunu ve ilgili kanunlardaki idari para cezaları ile 6183 sayılı Kanun ve ilgili mevzuata göre takip ve tahsil edilmesi gereken kamu alacaklarını ödemeyen ve Hazine ve Maliye Bakanlığı veya ilgili kurumlarca bildirilen yabancılar hakkında il müdürlüklerince girilen koddur.' },
+  { id: 'tk_n_171', kod: 'N-171', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Belirlenen Yükümlülükleri Yerine Getirmemeden Kaynaklanan İdari Para Cezası', aciklama: 'Kanun\'un 102 nci maddesinin birinci fıkrasının (e) bendi kapsamındaki yükümlülüklere uymayan yabancılar hakkında il müdürlükleri veya sınır kapısı personeli tarafından girilen ön izin kodudur.' },
+  { id: 'tk_n_172', kod: 'N-172', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Gönüllü Geri Dönüşe İlişkin Seyahat Masrafı', aciklama: 'Ulusal Destekli Gönüllü Geri Dönüş Mekanizması kapsamında işlemleri devam ederken gönüllü geri dönüşten vazgeçtiğini bildiren veya çıkış tarihinde semti meçhule gittiği tespit edilen yabancılar hakkında yapılan harcamalar için il müdürlüklerince girilen koddur.' },
+  { id: 'tk_n_186', kod: 'N-186', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'GGM\'lerde Disiplin Kurallarına Uymamaya İlişkin İdari Para Cezası', aciklama: 'Geri gönderme merkezlerinde barındırılan yabancılardan Başkanlığın belirlediği idari para cezası içeren disiplin kurallarına uymayanlar hakkında il müdürlükleri tarafından girilen ön izin kodudur.' },
+  { id: 'tk_n_187', kod: 'N-187', grup: 'Ön İzin (N)', sure: 'Süresiz / Tahsilata Bağlı', baslik: 'Yeniden Yerleştirmeyi Reddeden Yabancılar İçin İdari Para Cezası', aciklama: 'Başkanlıkça yeniden yerleştirme kapsamına alınıp üçüncü ülkelere sunulduktan sonra yeniden yerleştirmeyi reddeden veya çıkış tarihinde semti meçhule gittiği tespit edilen yabancılar hakkında Kanun\'un 102/6 maddesi uyarınca Başkanlık veya il müdürlüğünce girilen koddur.' },
+  { id: 'tk_o_100', kod: 'O-100', grup: 'Giriş Yasağı (O)', sure: '1 Yıl', baslik: 'Ülkeye Girişi 1 Yıl Yasaklı Yabancı', aciklama: 'Uluslararası koruma başvurusundan vazgeçen yabancılar hakkında 1 yıl süreyle uygulanan giriş yasağıdır. Başvuru aşamasında vize/ikamet/çalışma izni ihlali bulunmamak kaydıyla başka yasal kalış hakkı elde etmek için vazgeçenlere Başkanlıkça belirlenen sürelerde girilmez; süre dolduğunda ilgili valilikçe ayrıca yazışmaya gerek olmaksızın kaldırılır.' },
+  { id: 'tk_o_176', kod: 'O-176', grup: 'Giriş Yasağı (O)', sure: '3 Yıl', baslik: 'Ülkeye Girişi 3 Yıl Yasaklı Yabancı', aciklama: 'Uluslararası koruma başvurusu geri çekilmiş sayılan veya uluslararası koruma statüsü sona eren/erdirilen yabancılar hakkında 3 yıl süreyle uygulanan giriş yasağıdır. İhlalsiz başvuru/statü halinde başka yasal kalış hakkı için statüsü sona erdirilenlere Başkanlıkça belirlenen sürelerde girilmez; süre dolduğunda ilgili valilikçe kaldırılır.' },
+  { id: 'tk_o_177', kod: 'O-177', grup: 'Giriş Yasağı (O)', sure: '5 Yıl', baslik: 'Ülkeye Girişi 5 Yıl Yasaklı Yabancı', aciklama: 'Uluslararası koruma başvurusu hakkında kabul edilemez başvuru, uluslararası korumaya muhtaç değil, uluslararası korumanın reddi veya haricinde tutulma kararı alınan ya da statüsü iptal edilen yabancılar hakkında 5 yıl süreyle uygulanan giriş yasağıdır; süre dolduğunda ilgili valilikçe kaldırılır.' },
+  { id: 'tk_v_68', kod: 'V-68', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İkamet İzni Verilmesi Başkanlık Ön İznine Tabi', aciklama: 'Daha önce düzensiz göçe konu olduğu, hakkında adli/idari işlem yapıldığı veya ikamet izni sürecinin detaylı incelenmesine ihtiyaç duyulduğu tespit edilen yabancılar için uygulanan idari durum kodudur (Madde 8/1). Sınır kapısında vize genel hükümlerine ve izin sürelerine göre giriş-çıkış yapılır; il müdürlüklerince ikamet başvurularında arşiv incelemesi yapılıp Başkanlık talimatına göre hareket edilir. Formalite evlilik kaynaklı kayıtlarda şartları varsa Madde 8/1-d uygulanır.' },
+  { id: 'tk_v_69', kod: 'V-69', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İkamet İznine İptal / Kesme / Geri Alma İşlemi Yapılan Yabancılar', aciklama: 'İkamet izni verilen ve GöçNet sisteminde iptal, kesme veya geri alma işlemi yapılarak tebliğ edilen yabancılar hakkında uygulanan idari durum kodudur (Madde 8/2). Geçerli ikamet belgesiyle gelenlerin belgesi teslim alınıp ilgili il müdürlüğüne gönderilir ve V-69 kaldırılarak vize genel hükümlerince işlem yapılır; çıkış sonrası girilmişse ihlal süresi için para cezası / ön izin uygulanır. Çıkışta tebliğ süresini aşan veya tebliğ belgesi ibraz edemeyenlere ihlal süresine göre giriş yasağı ve/veya ön izin kararı uygulanır.' },
+  { id: 'tk_v_70', kod: 'V-70', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Formalite Evlilik', aciklama: '6458 sayılı Kanun\'un 37 nci maddesi kapsamında ikamet izni alabilmek amacıyla formalite evlilik yaptığı anlaşılan yabancılar için uygulanan idari durum kodudur (Madde 8/3). Sınır kapısında vize genel hükümlerine ve izin sürelerine göre işlem yapılır; evliliğin sona ermesi halinde V-70 kaldırılır, yeniden aile ikamet talebinde tahkikat ve komisyon kararı alınır, aile ikameti dışındaki başvurular arşiv incelemesi sonrası resen sonuçlandırılır.' },
+  { id: 'tk_v_71', kod: 'V-71', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Adres Değişikliğini Bildirmeyen / Gerçeğe Aykırı Beyan Eden Yabancılar', aciklama: 'Adres kayıt sistemindeki veya beyan ettiği adresini süresi içinde bildirmeyen ya da gerçeğe aykırı beyanda bulunan yabancılar hakkında 5490 sayılı Kanun\'un 50 ve 68 inci maddeleri uyarınca uygulanan idari durum kodudur (Madde 8/4) ve ilgili il müdürlüğünce kayıt ve mevzuat hükümleri doğrultusunda işlem yapılır.' },
+  { id: 'tk_v_74', kod: 'V-74', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Çıkışı Bakanlık / Valiliklere Bildirilecek Yabancılar', aciklama: 'Uluslararası koruma başvurusu GöçNet üzerinden tamamlanan yabancılar hakkında çıkışı Bakanlık/Valiliklere bildirilmek üzere uygulanan idari durum kodudur (Madde 8/5). Başvuruda aleyhte son karar oluşması, çıkış yapılması, sınır dışı edilme veya yeniden yerleştirme kapsamında üçüncü ülkeye çıkışta ikamet ili müdürlüğü veya sınır kapısı personeli tarafından kaldırılır.' },
+  { id: 'tk_v_84', kod: 'V-84', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: '180/90 İkamet Şartlı Vize', aciklama: 'Türkiye\'de 180 günde 90 gün kalma süresini tamamlayıp gelen ve 10 gün içinde ikamet iznine başvurma taahhüdüyle şartlı girişine izin verilen yabancılar için uygulanan koddur (Madde 8/6). 10 gün içinde ikamet alınırsa il müdürlüğünce kaldırılır; başvurmayan veya sonuçlanmadan çıkanların girişten itibaren cezalı harcı hesaplanıp V-84 kaldırılır, ödemeyenlere giriş yasağı ve ön izin uygulanır; ret/10 gün çıkış tebliğinde V-84 kaldırılıp V-157 girilir.' },
+  { id: 'tk_v_87', kod: 'V-87', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Gönüllü Geri Dönüş Yapan Geçici Koruma Sahibi', aciklama: 'Geçici koruma kapsamında olup gönüllü geri dönüş çerçevesinde ülkemizden çıkışı yapılan yabancılar hakkında çıkışta sınır kapısı personeli tarafından girilen koddur (Madde 8/7). Tekrar geçici koruma kapsamına alınması uygun görülenlerin kaydı hazır bulunduğu il müdürlüğünce kaldırılır.' },
+  { id: 'tk_v_88', kod: 'V-88', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Çalışma İzni Geçersiz Kılınan Yabancılar', aciklama: 'İlgili kurumlarca çalışma izni veya çalışma izni muafiyeti iptal edilen yabancılar hakkında uygulanan idari durum kodudur (Madde 8/8). Giriş veya çıkışta izin/muafiyet belgesi teslim alınıp ilgili kuruma gönderilir, girişte V-88 kaldırılarak vize genel hükümlerine göre işlem yapılır; tebliğ edilen sürede çıkmayan veya belge ibraz edemeyenlere para cezası/giriş yasağı ve ön izin uygulanır.' },
+  { id: 'tk_v_89', kod: 'V-89', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Geri Kabulü Sağlanan Yabancılar', aciklama: 'Türkiye-AB Geri Kabul Mutabakat Zaptı, Türkiye-Yunanistan Protokolü ve diğer geri kabul anlaşmaları kapsamında geri alınan düzensiz göçmenlere teslim alınan ildeki il müdürlüğü tarafından girilen koddur (Madde 8/9).' },
+  { id: 'tk_v_91', kod: 'V-91', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Üçüncü Ülkeye Çıkışı Bakanlık / Valiliklere Bildirilecek Yabancılar', aciklama: 'Geçici koruma kaydı tamamlanan yabancılar hakkında üçüncü ülkeye çıkış takibi amacıyla uygulanan idari durum kodudur (Madde 8/10). Uyruğu dışında üçüncü bir ülkenin vize/ikamet izniyle çıkış taleplerinde Bakanlık veya valiliklerce uygun görülenlerin kaydı il müdürlüklerince kaldırılır.' },
+  { id: 'tk_v_92', kod: 'V-92', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Mükerrer Kaydı Olan Geçici Koruma Sahibi Yabancılar', aciklama: 'Geçici koruma kapsamındaki Suriyeli yabancılardan iki veya üç kez kayıt yaptıranların en yeni kaydı aktif tutulurken diğer kayıtlarına il müdürlüğü tarafından girilen koddur (Madde 8/11).' },
+  { id: 'tk_v_137', kod: 'V-137', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Türkiye\'yi Terke Davet Edilen Yabancılar', aciklama: 'Kanun\'un 56 ncı maddesi kapsamında Türkiye\'yi terke davet edilen yabancıların tanınan sürede çıkış yapıp yapmadığının takibi için girilen koddur (Madde 8/12). Süresinde çıkmayanlara para cezası içeren ön izin ve giriş yasağı uygulanır; çıkışta kaldırılır (terke davet süresi içinde gelen ve 3 ayı aşmayan ihlal cezasını ödeyenlere giriş yasağı uygulanmaz). Girişte rastlanırsa sınır kapısınca kaldırılır; 18 yaş altına uygulanmaz.' },
+  { id: 'tk_v_144', kod: 'V-144', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: '57-A Kapsamında Serbest Bırakılan Yabancılar', aciklama: 'Kanun\'un 57/A maddesi uyarınca idari gözetimi sonlandırılarak alternatif yükümlülüklere tabi tutulan yabancılar için uygulanan idari durum kodudur (Madde 8/13). Yükümlülüklere uymayanlara \'57/A Yükümlülüklerine Uymama\' açıklamasıyla V-160 ve ön izin uygulanır; kendiliğinden çıkışta kaldırılıp duruma uygun tahdit girilir; yükümlülük sonlanırsa kaldırılır. 18 yaş altına uygulanmaz.' },
+  { id: 'tk_v_145', kod: 'V-145', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Gönüllü Geri Dönüş', aciklama: 'Geçici koruma kapsamındaki Suriyeliler hariç olmak üzere gönüllü geri dönüş kapsamında çıkışı sağlanan yabancılar hakkında işlemi gerçekleştiren il müdürlüğü tarafından girilen koddur (Madde 8/14); 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_146', kod: 'V-146', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Türk Pasaportu Şerhli', aciklama: '667 sayılı KHK m.5 ve/veya FETÖ/PDY kapsamında Türk pasaportuna şerh düşüldüğü bildirilen çifte uyruklu Türk vatandaşları için girilen koddur (Madde 8/15). Açıklama bölümüne talep eden il ve güvenlik birimi yazılır; sınır kapısına geldiklerinde ilgili güvenlik birimiyle iletişime geçilir.' },
+  { id: 'tk_v_147', kod: 'V-147', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Pasaportu Şerhli Türk Vatandaşı Eşi', aciklama: 'FETÖ/PDY kapsamında işlem yapılan Türk vatandaşı eşi olduğu bildirilen yabancılar hakkında uygulanan idari durum kodudur (Madde 8/16). Açıklama bölümüne talep eden il ve güvenlik birimi yazılır; sınır kapısına geldiklerinde ilgili güvenlik birimiyle iletişime geçilerek işlem yapılır.' },
+  { id: 'tk_v_148', kod: 'V-148', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Geçici Barınma Merkezinde Barınan Kişi', aciklama: 'Geçici barınma merkezlerinde barınan kişiler hakkında merkezdeki il müdürlüğü tarafından girilen ve merkezden ayrılması halinde aynı il müdürlüğü tarafından kaldırılan koddur (Madde 8/17).' },
+  { id: 'tk_v_153', kod: 'V-153', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'AYM Kendi Ülkesine ve Üçüncü Ülkeye İlişkin Tedbir Kararı', aciklama: 'Anayasa Mahkemesince verilen, yabancının kendi ülkesine ve üçüncü ülkeye sınır dışı edilmesinin durdurulmasına ilişkin tedbir ara kararlarının takibi için Başkanlıkça girilen koddur (Madde 8/18). Kendi ülkesine ve üçüncü ülkeye çıkış durdurulur; tedbirin kaldırıldığının idareye bildirilmesi halinde kaldırılır.' },
+  { id: 'tk_v_154', kod: 'V-154', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Sınır Dışı Etme Kararına Karşı İdare Mahkemesine Başvuru', aciklama: 'Sınır dışı etme kararına karşı Kanun\'un 53 üncü maddesinin üçüncü fıkrasındaki süreler içinde dava açıldığına ilişkin bildirim üzerine ilgili il müdürlüğünce girilen koddur (Madde 8/19); idare mahkemesince nihai karar verilmesi halinde kaldırılır.' },
+  { id: 'tk_v_155', kod: 'V-155', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Avrupa İnsan Hakları Mahkemesi Tedbir Kararı', aciklama: 'Avrupa İnsan Hakları Mahkemesince verilen tedbir ara kararları ve esasa ilişkin kararların uygulanmasının takibi için Başkanlıkça girilen ve tedbirin kaldırıldığının bildirilmesi halinde kaldırılan koddur (Madde 8/20).' },
+  { id: 'tk_v_156', kod: 'V-156', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Avukatlık Vekâlet Ücreti', aciklama: 'Dava, sulh ceza hakimliği itirazı veya icra takipleri neticesinde idare lehine hükmedilen vekâlet ücretinin ödenmemesi halinde tebliğden itibaren en geç 7 gün içinde girilen koddur (Madde 8/21). Açıklamalara karar mercii, esas/karar no, yabancı kimlik/ad-soyad, idare vekili ve Göç İdaresi Başkanlığı Hukuk Müşavirliği adına T.C. Merkez Bankası TR 84 0000 1001 0000 0350 1540 14 IBAN (Saymanlık 333.18 Emanet Hesabı) ödeme bilgisi tam yazılır.' },
+  { id: 'tk_v_157', kod: 'V-157', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İkamet İzni Talepleri Reddedilen Yabancılar', aciklama: 'İkamet izni talebi reddedilerek 10 gün içinde ülkeden çıkış yapmasına ilişkin İkamet İzni Ret Tebliğ Formu düzenlenen yabancılar için girilen koddur (Madde 8/22). Giriş-çıkışa engel değildir; çıkışta sınır kapısı personeli tarafından kaldırılır ve ihlal süresi V-157\'ye göre değil yasal kalış hakkının bitiminden itibaren hesaplanır.' },
+  { id: 'tk_v_158', kod: 'V-158', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Yabancı Temsilcilik Personel / Aile Bireyi Kimlik Kartı İptal', aciklama: 'Görevin sona ermesiyle iptal edilen ve Dışişleri Bakanlığına iade edilmeyen yabancı temsilcilik/uluslararası kuruluş kimlik kartlarının kullanımını önlemek için girilen koddur (Madde 8/23). Girişte vize genel hükümlerine göre işlem yapılır; kart ibraz edilirse teslim alınıp Dışişleri Bakanlığına gönderilir ve V-158 kaldırılır.' },
+  { id: 'tk_v_159', kod: 'V-159', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Başkanlıkça Ülkemizden Sadece Transit Geçişine İzin Verilen Yabancılar', aciklama: 'Ülkemizi transit kullanarak kendi ülkesine veya üçüncü bir ülkeye geçişine Başkanlıkça izin verilen yabancılar için sınır kapısınca girilen ve çıkışta kaldırılan koddur (Madde 8/24); sınır dışı kapsamında çıkış gerekiyorsa önce il müdürlüğünce uygun veri girişi yapılır ve Başkanlığa derhal bilgi verilir.' },
+  { id: 'tk_v_160', kod: 'V-160', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Semti Meçhule Giden Yabancılar', aciklama: '57/A yükümlülüklerine uymayan/firar edenler, terke davet süresinde çıkmayanlar veya liman giriş izni süresinde çıkmayan mürettebat için girilen koddur (Madde 8/25). Sebebi açıklamaya yazılır ve idari para cezası uygulanır; 54/1-(i) kapsamında sınır dışı kararı alınırsa kaldırılıp niteliğine göre \'O\' kodu girilir, tespit halinde kaldırılıp para cezası işlemleri yapılır.' },
+  { id: 'tk_v_161', kod: 'V-161', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'AYM Kendi Ülkesine Tedbir Kararı', aciklama: 'Anayasa Mahkemesince verilen, yabancının kendi ülkesine sınır dışı edilmesinin durdurulmasına ilişkin tedbir ara kararlarının takibi için Başkanlıkça girilen koddur (Madde 8/26). Kendi ülkesine çıkış durdurulur; tedbir kararının kaldırıldığının bildirilmesi halinde kaldırılır.' },
+  { id: 'tk_v_162', kod: 'V-162', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Mahkemece İdari Gözetimi Sonlandırılan Yabancılar', aciklama: 'Sulh ceza hakimliğince idari gözetimi sonlandırılan veya idare mahkemesince sınır dışı kararı iptal edilip idari gözetimi biten yabancılar için girilen koddur (Madde 8/27). Açıklamaya mahkeme/hakimlik kararının tarih ve sayısı yazılır; yeni gerekçe/olay/bilgi olmadıkça aynı gerekçeyle yeniden idari gözetim alınmaz, kendiliğinden çıkışta sınır kapısınca kaldırılıp duruma uygun giriş yapılır.' },
+  { id: 'tk_v_163', kod: 'V-163', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Detaylı İncelemeye Tabi Tutulacak Yabancılar', aciklama: 'API/PNR ve giriş-çıkış sistemleri üzerinden yapılan değerlendirme sonucu kapsamlı incelemeye tutulması gereken yabancılar için sınır kapısınca girilen koddur (Madde 8/28). Gelişte Düzensiz Göç Risk Analiz Birimi\'ne yönlendirilir; giriş uygun görülürse kaldırılıp genel hükümlere göre işlem yapılır, uygun görülmezse giriş yasağı uygulanıp geri gönderilir.' },
+  { id: 'tk_v_164', kod: 'V-164', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Sınır Dışı Etme İşlemi Gerçekleştirilen', aciklama: 'Sınır dışı etme kararı alınıp kolluk refakatinde sınır kapısına veya gideceği ülkeye götürülen yabancılar için işlemi gerçekleştiren il müdürlüğünce girilen koddur (Madde 8/29). Fiziki olarak gerçekleştirilemezse kaldırılır; sınır dışı kararı alınan Suriyelilere ancak üçüncü ülkeye çıkışlarında girilir (menşe ülkesine çıkışta girilmez) ve 18 yaş altına uygulanmaz.' },
+  { id: 'tk_v_165', kod: 'V-165', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Kayıt İşleminde Sahtecilik / Yalan Beyanda Bulunan Yabancılar', aciklama: 'Geçici koruma kapsamında dört veya daha fazla kayıt işlemi yaptıran yabancılar hakkında il müdürlüğünce uygulanan idari durum kodudur (Madde 8/30). Geçici Koruma Yönetmeliği m.8 ve Kanun m.52-60 çerçevesinde işlem yapılır; idari para cezalarını ödemeyenler hakkında para cezası içeren ön izin kararı uygulanır.' },
+  { id: 'tk_v_173', kod: 'V-173', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Geçici Giriş İzni Verilen Suriyeli Yabancılar', aciklama: 'Başkanlık veya il müdürlüklerince geçici olarak ülkemize giriş izni verilen Suriyeli yabancılar için sınır kapısınca girilen koddur (Madde 8/31). Geçici koruma kapsamına alınmazlar; çıkışta veya sınır dışı/gönüllü geri dönüşte kaldırılır. Süresinde çıkmayıp idari para cezalarını ödemeyenlere V-216 ve para cezası ön izin kararı uygulanır.' },
+  { id: 'tk_v_174', kod: 'V-174', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Tedavi Amaçlı Giriş İzni Verilen Suriyeli Yabancılar', aciklama: 'Suriye\'deki sağlık hizmet sunucularından sevk edilen veya ambulansla yaralı getirilen yabancılar için sınır kapısınca girilen koddur (Madde 8/32). Çıkışta veya sınır dışı/gönüllü geri dönüşte kaldırılır; tedavi sonrası çıkmama, firar/taburcu veya vize muafiyeti aşımı ve ceza ödenmemesinde ön izin uygulanır, irade dışı gecikme belgelenirse V-216 ve ön izin uygulanır.' },
+  { id: 'tk_v_175', kod: 'V-175', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Geçici Koruma Sonlandırılmaksızın Suriye\'ye Giriş-Çıkış Yapacak Yabancılar', aciklama: 'Geçici koruması sonlandırılmadan Suriye\'ye çıkış ve tekrar giriş izni verilen yabancılar için çıkışın ardından sınır kapısınca girilen ve girişte kaldırılan koddur (Madde 8/33). Süresinde dönmeme ve ceza ödememe halinde ön izin uygulanır; irade dışı gecikme belgelenirse önceki V-216 ve para cezası ön izin kararı kaldırılır.' },
+  { id: 'tk_v_177', kod: 'V-177', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Sınır Dışı Kararı Olan ve Çıkışı Sağlanan Suriyeliler', aciklama: 'Sınır dışı etme kararı alınan ve menşe ülkesine çıkışı sağlanan Suriyeliler için çıkış akabinde il müdürlüğünce girilen koddur (Madde 8/34). Çıkış sonrası V-177 ile birlikte V-145 veri girişi de yapılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_178', kod: 'V-178', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: '57/A Kapsamında İşlemleri Devam Ederken Ülkemizden Çıkışı Sağlanan Yabancılar', aciklama: 'İdari gözetime alternatif yükümlülüklere tabi iken ülkemizden çıkışı sağlanan yabancılar için sınır personeli veya il müdürlüğünce girilen koddur (Madde 8/35). Çıkış sonrası V-178 ile birlikte V-145 veri girişi de yapılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_179', kod: 'V-179', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Ulusal Destekli Gönüllü Geri Dönüş Mekanizması Kapsamında Ülkemizden Çıkışı Sağlanan Yabancı', aciklama: 'Ulusal destekli gönüllü geri dönüş mekanizması kapsamında çıkışı sağlanan yabancılar için il müdürlüğünce girilen koddur (Madde 8/36). Çıkış sonrası V-179 ile birlikte V-145 veri girişi de yapılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_180', kod: 'V-180', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'AVRR Programları Kapsamında Çıkışı Sağlanan Yabancı', aciklama: 'Uluslararası kuruluşlar eliyle yürütülen gönüllü geri dönüş programları kapsamında çıkışı sağlanan yabancılar için il müdürlüğünce girilen koddur (Madde 8/37). Çıkış sonrası V-180 ile birlikte V-145 veri girişi de yapılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_181', kod: 'V-181', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Kendiliğinden Çıkış Yapanlar', aciklama: 'Ülkeye illegal girdiği tespit edilen ancak çıkış için valilik veya il müdürlüğüne başvurduğunda tespit edilen yabancılar için girilen koddur (Madde 8/38). Suriye uyruklu olmaması halinde çıkış sonrası V-145 veri girişi de yapılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_182', kod: 'V-182', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Terke Davet Edilip Ülkemizden Çıkış Yapanlar', aciklama: 'Terke davet etme kararı alınan ve tanınan sürede çıkıp çıkmadığına bakılmaksızın ülkemizden çıkış yapan yabancılar için girilen koddur (Madde 8/39). V-182 girişinin ardından V-137 veri girişi kaldırılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_183', kod: 'V-183', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: '“O” Kaydı Olup Ülkemizden Çıkış Yapanlar', aciklama: 'Hakkında \'O\' kodlu tahdit kaydı bulunan ve ülkemizden çıkış yapan yabancılar için il müdürlüğü veya sınır kapısınca girilen koddur (Madde 8/40). Çıkış sonrası V-183 ile birlikte V-145 veri girişi de yapılır; 18 yaşından küçükler hakkında uygulanmaz.' },
+  { id: 'tk_v_188', kod: 'V-188', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Kabul Edilemeyen Yolcu Kapsamına Alınmasına Rağmen Ülkemize Girişine İzin Verilen Yabancılar', aciklama: 'Kabul edilemeyen yolcu kapsamına alınıp Başkanlık uygun görüşüyle girişine izin verilen yabancılar için sınır kapısınca girilen koddur (Madde 8/41). Kamu kurumu talebiyle girişte açıklamaya \'Kamu Kurumu Talebi\' yazılır; valilik başvurularına engel değildir ve çıkışta sınır kapısınca veya ikamet verilmesi halinde il müdürlüğünce kaldırılır.' },
+  { id: 'tk_v_189', kod: 'V-189', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Sınır Vizesi Düzenlenerek Ülkemize Girişine İzin Verilen Yabancılar', aciklama: 'Kanun\'un 13 üncü maddesi kapsamında sınır vizesi düzenlenerek girişi sağlanan yabancılar için sınır kapısınca girilen ve çıkışta sınır kapısı personeli tarafından kaldırılan koddur (Madde 8/42); giriş-çıkışa ve valilik başvurularına engel teşkil etmez.' },
+  { id: 'tk_v_190', kod: 'V-190', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Üçüncü Ülke Tarafından Sınır Dışı Edilmiş Yabancılar', aciklama: 'Üçüncü ülkeler tarafından kendi ülkesine ya da başka bir üçüncü ülkeye ülkemiz üzerinden sınır dışı edilen yabancılar için girilen koddur (Madde 8/43). Ülkeye girişleri genel hükümlere tabidir ancak başvuruların değerlendirilmesinde dikkate alınır; kaldırılmaması esastır, gerekirse Başkanlıkça veya talimatıyla kaldırılır.' },
+  { id: 'tk_v_191', kod: 'V-191', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Mahkemelerce Hakkında Gizlilik Kararı Verilen Yabancılar', aciklama: 'Mahkemelerce kişisel bilgilerine dair gizlilik kararı verilen yabancılar hakkında il müdürlükleri veya Başkanlıkça girilen ve gizlilik kararının mahkemelerce kaldırıldığının bildirilmesi halinde kaldırılan idari durum kodudur (Madde 8/44).' },
+  { id: 'tk_v_192', kod: 'V-192', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İkamet İzni Değerlendirme Aşamasında Olan Yabancılar', aciklama: 'Belgelerini tam ve eksiksiz teslim eden ikamet izni talep sahiplerinin başvurularının değerlendirme aşamasında olduğunu göstermek üzere il müdürlüklerince girilen koddur (Madde 8/45). Değerlendirme tamamlandıktan sonra varsa kaldırılır; sınır kapısında genel hükümlere göre işlem yapılır.' },
+  { id: 'tk_v_193', kod: 'V-193', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İGA Sonrasında İnsani İkamet İzni Hamili Yabancılar', aciklama: 'İdari gözetime alternatif yükümlülüklere ilişkin 24 aylık süresi dolan ve insani ikamet izni düzenlenen yabancılar için girilen koddur (Madde 8/46). Çıkışta çıkışa izin verilir ve resmi yazı ile insani ikamet izni iptal işlemleri için düzenleyen il müdürlüğüne bildirilir; Kanun m.30 ikamet izni düzenlenirse il müdürlüğünce kaldırılır.' },
+  { id: 'tk_v_194', kod: 'V-194', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İGA Sonrasında Geçici Koruma Kapsamına Alınan Yabancılar', aciklama: 'İdari gözetime alternatif yükümlülüklere ilişkin 24 aylık süresi dolan ve geçici koruma kapsamına alınan yabancılar için girilen ve ilgili geçici koruma/göç mevzuatı kapsamında işlem yapılan koddur (Madde 8/47).' },
+  { id: 'tk_v_195', kod: 'V-195', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İGA Sonrasında Uluslararası Koruma Kapsamına Alınan Yabancılar', aciklama: 'İdari gözetime alternatif yükümlülüklere ilişkin 24 aylık süresi dolan ve uluslararası koruma kapsamına alınan yabancılar için girilen ve ilgili il müdürlüğünce takip edilen koddur (Madde 8/48).' },
+  { id: 'tk_v_196', kod: 'V-196', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Menfi Uluslararası Koruma Kararına Karşı İdare Mahkemesine ya da İdari İtiraza Başvuru', aciklama: 'Kanun\'un 80 inci maddesi kapsamında menfi uluslararası koruma kararına karşı dava açıldığı veya idari itirazda bulunulduğu bildirildiğinde ilgili il müdürlüğünce girilen koddur (Madde 8/49). İdari itiraz ve yargılama süreci sonunda son karar oluştuğunda kaldırılarak duruma uygun yeni veri girişi yapılır.' },
+  { id: 'tk_v_197', kod: 'V-197', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Uluslararası Koruma Kapsamında Haksız Yere Hak ve Hizmetlerden Yararlanan Yabancı', aciklama: 'Uluslararası koruma kapsamında hak ve hizmetlerden haksız yere faydalanıp kamu zararına yol açan ve geri ödeme yapması gereken yabancılar için geri ödeme ve tahsilat/takip amacıyla il müdürlüklerince girilen koddur (Madde 8/50).' },
+  { id: 'tk_v_198', kod: 'V-198', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'İkamet İli Dışında İzinsiz Yakalanan Geçici Koruma Kapsamındaki Yabancı', aciklama: 'Kayıtlı bulunduğu il dışında yol izin belgesi olmaksızın yakalanan yabancılar hakkında uygulanan idari durum kodudur (Madde 8/51). Ayrıntılar açıklamaya yazılır, 6458 sayılı Kanun kapsamında idari para cezası uygulanır ve kayıtlı olduğu ile sevk edilir; kayıtlı il müdürlüğüne başvurup ceza ödenirse kaldırılır.' },
+  { id: 'tk_v_199', kod: 'V-199', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Yeniden Yerleştirme Kapsamına Alınan Yabancı', aciklama: 'Uluslararası koruma ve geçici koruma kapsamındaki yabancılardan yeniden yerleştirme programına dahil edilenler için Başkanlıkça girilen ve resen veya kendi isteğiyle programdan çıkarılanlarda Başkanlıkça kaldırılan koddur (Madde 8/52).' },
+  { id: 'tk_v_200', kod: 'V-200', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Yeniden Yerleştirme Kapsamında Üçüncü Ülkeye Yerleştirilen Yabancı', aciklama: 'Yeniden yerleştirme programı kapsamında ülkemizden çıkış yapan yabancılar hakkında çıkışın ardından ikamet ili il müdürlüklerince V-199 kaldırılarak yerine girilen koddur (Madde 8/53).' },
+  { id: 'tk_v_201', kod: 'V-201', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Özel İhtiyaç Sahibi Olması Sebebiyle İGA\'ya Tabi Tutulan Yabancı', aciklama: 'Geri gönderme merkezlerinde özel ihtiyaç sebebiyle idari gözetimi sonlandırılıp alternatif yükümlülüğe tabi tutulanların çıkışında ilgili il müdürlüğünce girilen koddur (Madde 8/54); aynı zamanda V-144 veri girişi de yapılır.' },
+  { id: 'tk_v_202', kod: 'V-202', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Refakatsiz Çocuk Olduğu Tespit Edilerek A.S.H.B\'na Yönlendirilen Yabancı', aciklama: 'Geri gönderme merkezlerinde refakatsiz çocuk olduğu anlaşılıp Aile ve Sosyal Hizmetler Bakanlığına teslim edilen yabancılar için ilgili il müdürlüğünce girilen ve çocuk koruma/teslim süreçlerince yürütülen koddur (Madde 8/55).' },
+  { id: 'tk_v_203', kod: 'V-203', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Çıkışı Sonrası O-100 Girilecek Yabancı', aciklama: 'Ülkemizden çıkış yapmalarının ardından haklarında O-100 kodlu veri girişi yapılması gereken yabancılar için il müdürlüklerince girilen ve çıkışları akabinde sınır kapısı personeli tarafından kaldırılarak O-100 girilen koddur (Madde 8/56).' },
+  { id: 'tk_v_204', kod: 'V-204', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Çıkışı Sonrası O-176 Girilecek Yabancı', aciklama: 'Ülkemizden çıkış yapmalarının ardından uluslararası korumaya ilişkin 3 yıl giriş yasağı (O-176) uygulanması gereken yabancılar için il müdürlüklerince girilen ve çıkışları akabinde sınır kapısı personeli tarafından kaldırılarak ilgili giriş yasağı uygulanan koddur (Madde 8/57).' },
+  { id: 'tk_v_205', kod: 'V-205', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Çıkışı Sonrası O-177 Girilecek Yabancı', aciklama: 'Ülkemizden çıkış yapmalarının ardından uluslararası korumaya ilişkin 5 yıl giriş yasağı (O-177) uygulanması gereken yabancılar için il müdürlüklerince girilen ve çıkışları akabinde sınır kapısı personeli tarafından kaldırılarak ilgili giriş yasağı uygulanan koddur (Madde 8/58).' },
+  { id: 'tk_v_209', kod: 'V-209', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Çıkışı Başkanlık Onayına Tabi Yabancılar', aciklama: 'Yeniden yerleştirme kapsamında olan ancak kişisel verileri, aile profili vb. nedenlerle çıkış öncesi değerlendirme gerektiren yabancılar için Başkanlıkça girilen ve çıkışında sakınca görülmeyenlerde Başkanlıkça kaldırılan koddur (Madde 8/59).' },
+  { id: 'tk_v_210', kod: 'V-210', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Havalimanı Göç İdaresi Birimi Tarafından İşlem Yapılan Yabancı', aciklama: 'Görev devri yapılan sınır kapılarında yasal kalış ihlali yapıp tahdit girişi yapılmayan yabancılar için sınır kapısındaki il müdürlüğü birimlerince girilen koddur (Madde 8/60). Giriş-çıkışa engel değildir; girişte sınır kapısınca kaldırılıp vize umumi hükümlerine göre işlem yapılır.' },
+  { id: 'tk_v_211', kod: 'V-211', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Parmak İzi Kaydı Bulunmayan Yabancı', aciklama: 'Yasal kalış süresi içinde olup parmak izi verisi henüz alınmamış yabancılar hakkında sistem tarafından otomatik girilen koddur (Madde 8/61). Giriş-çıkışa engel değildir; yasal kalış statüsü bitince otomatik kalkar, kontrol/temasta parmak izi birimlerine yönlendirilir ve parmak izi alınınca ilgili birimce kaldırılır.' },
+  { id: 'tk_v_212', kod: 'V-212', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Uluslararası Koruma - Çalışma İzni Bitiminde İkamet İline Dönecek Yabancı', aciklama: 'Çalışma izni sebebiyle ikamet ili değişikliği yapılacak uluslararası koruma kapsamındaki yabancılar için sevk tarihinden itibaren girilen ve çalışma izni bitimi/iptalinde eski ikamet iline sevki sağlandıktan sonra kaldırılan koddur (Madde 8/62).' },
+  { id: 'tk_v_213', kod: 'V-213', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Uluslararası Koruma - Öğrenim Süreci Bitiminde İkamet İline Dönecek Yabancı', aciklama: 'Öğrenim sebebiyle ikamet ili değişikliği yapılacak uluslararası koruma kapsamındaki yabancılar için sevk tarihinden itibaren girilen ve öğrenim sebebinin ortadan kalkmasında eski ikamet iline sevk sonrası kaldırılan koddur (Madde 8/63).' },
+  { id: 'tk_v_214', kod: 'V-214', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Uluslararası Koruma - Sağlık Gerekçesi Sonlanıp İkamet İline Dönecek Yabancı', aciklama: 'Sağlık sebebiyle ikamet ili değişikliği yapılacak uluslararası koruma kapsamındaki yabancılar için sevk tarihinden itibaren girilen ve sağlık gerekçesinin sonlanmasında eski ikamet iline sevk sonrası kaldırılan koddur (Madde 8/64).' },
+  { id: 'tk_v_215', kod: 'V-215', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Bildirim Yükümlülüğü Bulunan Geçici Koruma Sahibi', aciklama: 'Bildirim yükümlülüğü getirilen geçici koruma kapsamındaki yabancılar hakkında yükümlülüğü getiren il müdürlüğünce girilen ve yükümlülük kaldırıldığında aynı il müdürlüğünce kaldırılan koddur (Madde 8/65).' },
+  { id: 'tk_v_216', kod: 'V-216', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Geçici Giriş/Çıkış İzni Verilenlerden Semti Meçhule Giden Suriyeliler', aciklama: 'Tedavi/özel süre sonrası çıkmayan, sağlık kurumundan firar/taburcu bilgisi gelen veya çıkış izni sonrası süresi içinde dönmeyen Suriyeliler için girilen ve sınır kapısınca tespit edilip çıkış yapması halinde kaldırılarak para cezası kayıtları yapılan koddur (Madde 8/66).' },
+  { id: 'tk_v_217', kod: 'V-217', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Kamu Düzeni / Güvenliği / Sağlığı Sebebiyle Geçici Koruması İptal Edilenler', aciklama: 'Geçici Koruma Yönetmeliği\'nin 8 inci maddesi kapsamında kamu düzeni, güvenliği veya sağlığı sebebiyle geçici koruması iptal edilen yabancılar için işlemi gerçekleştiren il müdürlükleri veya Başkanlık tarafından girilen ve kaldırılan koddur (Madde 8/67).' },
+  { id: 'tk_v_218', kod: 'V-218', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Seyahat Masrafı Sigortasından Karşılanacak Yabancı', aciklama: 'Vizeyle yasal giriş yapıp düzensiz göçe konu olan ve sınır dışı kararı alınan yabancıların seyahat masraflarının vize sigortasından karşılanması amacıyla il müdürlüğü tarafından girilen idari durum kodudur (Madde 8/68).' },
+  { id: 'tk_v_219', kod: 'V-219', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'GKY 8/3 Kapsamındaki Yabancı', aciklama: 'Geçici Koruma Yönetmeliği\'nin 8 inci maddesinin 3 üncü fıkrası kapsamındaki yabancılara yönelik olarak Başkanlık veya il müdürlüğünce girilen ve ilgili mevzuat/talimatlar doğrultusunda işlem tesis edilen koddur (Madde 8/69).' },
+  { id: 'tk_v_220', kod: 'V-220', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Olağanüstü Gelişmeler Sebebiyle Türkiye\'ye Girişine İzin Verilen Yabancılar', aciklama: 'Ülkesindeki olağanüstü gelişmeler sebebiyle gelen yabancıların geliş amaç/yöntem tespiti, giriş-çıkış takibi ve hizmet kolaylığı için sınır kapılarınca girilen koddur (Madde 8/69). Giriş-çıkışa veya yasal statü almaya engel değildir; ülkede bulunduğu sürece kaldırılmaz, çıkışta çıkış işlemlerinin ardından sınır kapısınca kaldırılır.' },
+  { id: 'tk_v_221', kod: 'V-221', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Interpol - Terör Suçları', aciklama: 'İnterpol-Europol Dairesi Başkanlığınca terör suçlarından dolayı kapsamlı kontrole tabi tutulması gerektiği bildirilen yabancılar için Başkanlıkça girilen koddur (Madde 8/70). Sınır kapısında kontrolde sakınca yoksa kaldırılıp giriş sağlanır, uygun değilse kabul edilemeyen yolcu alınıp tahdit için Başkanlığa bildirilir; ülke içinde tespitte İnterpol-Europol\'e derhal bilgi verilir, kolluk kontrolünde sakınca yoksa il müdürlüğünce kaldırılır.' },
+  { id: 'tk_v_222', kod: 'V-222', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Interpol - Terör Harici Diğer Suçlar', aciklama: 'İnterpol-Europol Dairesi Başkanlığınca terör harici suçlarından dolayı kapsamlı kontrole tabi tutulması gerektiği bildirilen yabancılar için Başkanlıkça girilen koddur (Madde 8/71). Sınır kapısında kontrolde sakınca yoksa kaldırılıp giriş sağlanır, uygun değilse kabul edilemeyen yolcu alınıp tahdit için Başkanlığa bildirilir; ülke içinde tespitte İnterpol-Europol\'e derhal bilgi verilir, kolluk kontrolünde sakınca yoksa il müdürlüğünce kaldırılır.' },
+  { id: 'tk_v_223', kod: 'V-223', grup: 'İdari Durum (V)', sure: 'Süresiz', baslik: 'Davet Yükümlülüğüne Uymayan Yabancı', aciklama: 'Kanun\'un 97 nci maddesi uyarınca davete uyma yükümlülüğünü yerine getirmeyen yabancılar hakkında il müdürlüğü tarafından girilen koddur (Madde 8/72); kolluk tarafından il müdürlüğüne getirilince il müdürlüğünce, kendiliğinden sınır kapısından çıkınca çıkış yapılan sınır kapısı personeli tarafından kaldırılır.' }
+];
+
+tahditler = safeParse('hk_tahditler', null);
+if (!Array.isArray(tahditler) || !tahditler.length) {
+  tahditler = VARSAYILAN_TAHDITLER.map(x => ({ ...x }));
+  kaydetTahditler();
+}
+let seciliTahditId = null;
+
+evrakDurum = safeParse('hk_evrak_durum', {});
+if (!evrakDurum || typeof evrakDurum !== 'object') evrakDurum = {};
+
+islemKayitlari = safeParse('hk_islem_kayitlari', []);
+if (!Array.isArray(islemKayitlari)) islemKayitlari = [];
+
+ulkelerListesi = safeParse('hk_ulkeler', null);
+if (!Array.isArray(ulkelerListesi) || !ulkelerListesi.length) {
+  ulkelerListesi = VARSAYILAN_ULKELER.map(u => ({ ...u }));
+  kaydetUlkeler();
+}
+
+aktif = safeParse('hk_aktif', null);
+
+users = users.map(u => {
+  if (u.sicil === ADMIN_SICIL || (u.mail && u.mail.toLowerCase() === ADMIN_MAIL.toLowerCase())) {
+    return {
+      ...u,
+      ad: u.ad || "Ömer Faruk (Admin)",
+      mail: ADMIN_MAIL,
+      sicil: ADMIN_SICIL,
+      kapi: u.kapi || "Genel Müdürlük - Ankara Merkez",
+      sifre: u.sifre || "admin123",
+      durum: "Onaylı",
+      rol: "admin",
+      izinler: ["ceza", "tahdit", "deport", "evrak", "sistem", "kullanicilar"]
+    };
+  }
+  return {
+    ...u,
+    rol: "ogrenci",
+    izinler: Array.isArray(u.izinler)
+      ? u.izinler.filter(x => VARSAYILAN_IZINLER.includes(x))
+      : [...VARSAYILAN_IZINLER]
+  };
+});
+
+if (!users.some(u => u.sicil === ADMIN_SICIL)) {
+  users.push({
+    ad: "Ömer Faruk (Admin)",
+    mail: ADMIN_MAIL,
+    sicil: ADMIN_SICIL,
+    kapi: "Genel Müdürlük - Ankara Merkez",
+    sifre: "admin123",
+    durum: "Onaylı",
+    rol: "admin",
+    izinler: ["ceza", "tahdit", "deport", "evrak", "sistem", "kullanicilar"],
+    tarih: new Date().toLocaleString('tr-TR')
+  });
+}
+kaydetUsers();
+
+if (aktif) {
+  const guncel = users.find(u => u.sicil === aktif.sicil);
+  if (!guncel || guncel.durum !== 'Onaylı') {
+    aktif = null;
+    try { localStorage.removeItem('hk_aktif'); } catch (e) {}
+  } else {
+    aktif = guncel;
+    try { localStorage.setItem('hk_aktif', JSON.stringify(aktif)); } catch (e) {}
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function modalAc(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('open');
+}
+
+function modalKapat(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
+
+function geriDon() {
+  sayfaAc('anasayfa', document.getElementById('mAnasayfa'));
+}
+
+function rozetGuncelle() {
+  const bekleyen = users.filter(u => u.rol === 'ogrenci' && u.durum === 'Bekliyor').length;
+  const rozet = document.getElementById('bekleyenRozet');
+  const menuBek = document.getElementById('menuBekleyen');
+  if (!rozet || !menuBek) return;
+  if (bekleyen > 0) {
+    rozet.style.display = 'flex';
+    rozet.textContent = bekleyen;
+    menuBek.style.display = 'inline';
+    menuBek.textContent = bekleyen;
+  } else {
+    rozet.style.display = 'none';
+    menuBek.style.display = 'none';
+  }
+}
+
+function ustMenuGuncelle() {
+  const hos = document.getElementById('hosgeldin');
+  const giris = document.getElementById('btnGiris');
+  const kaydolBtn = document.getElementById('btnKaydol');
+  const cikis = document.getElementById('btnCikis');
+  const btnAdmin = document.getElementById('btnAdmin');
+  const menuKul = document.getElementById('menuKullanicilar');
+  const isAdmin = adminMi(aktif);
+
+  if (aktif) {
+    const rolEtiketi = isAdmin ? "ADMIN" : "ÖĞRENCİ";
+    hos.style.display = 'inline';
+    hos.textContent = `👋 ${aktif.ad} [${rolEtiketi}]`;
+    giris.style.display = 'none';
+    kaydolBtn.style.display = 'none';
+    cikis.style.display = 'block';
+    btnAdmin.style.display = isAdmin ? 'block' : 'none';
+    menuKul.style.display = isAdmin ? 'block' : 'none';
+  } else {
+    hos.style.display = 'none';
+    giris.style.display = 'block';
+    kaydolBtn.style.display = 'block';
+    cikis.style.display = 'none';
+    btnAdmin.style.display = 'none';
+    menuKul.style.display = 'none';
+  }
+  rozetGuncelle();
+}
+
+function kaydol() {
+  const ad = document.getElementById('k_ad').value.trim();
+  const mail = document.getElementById('k_mail').value.trim().toLowerCase();
+  const sicil = document.getElementById('k_sicil').value.trim();
+  const kapi = document.getElementById('k_kapi').value;
+  const mesaj = document.getElementById('kayitMesaj');
+
+  if (!ad || !mail || !sicil || !kapi) {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Lütfen zorunlu (*) alanların tamamını doldurun.';
+    return;
+  }
+  if (sicil === ADMIN_SICIL || mail === ADMIN_MAIL.toLowerCase()) {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Bu sicil veya e-posta adresi admin hesabına ayrılmıştır.';
+    return;
+  }
+  if (users.some(u => u.sicil === sicil)) {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Bu sicil / öğrenci numarasıyla zaten bir kayıt talebi bulunuyor.';
+    return;
+  }
+
+  users.push({
+    ad,
+    mail,
+    sicil,
+    kapi,
+    sifre: '',
+    durum: 'Bekliyor',
+    rol: 'ogrenci',
+    izinler: [...VARSAYILAN_IZINLER],
+    tarih: new Date().toLocaleString('tr-TR')
+  });
+  kaydetUsers();
+  rozetGuncelle();
+
+  mesaj.style.color = '#1B7A3D';
+  mesaj.textContent = 'Öğrenci üyelik talebiniz alındı. Admin hesabınızı onaylayıp şifrenizi tanımladıktan sonra size iletilecek şifre ile giriş yapabilirsiniz.';
+
+  document.getElementById('k_ad').value = '';
+  document.getElementById('k_mail').value = '';
+  document.getElementById('k_sicil').value = '';
+  document.getElementById('k_kapi').value = '';
+}
+
+function girisYap() {
+  const sicil = document.getElementById('g_sicil').value.trim();
+  const sifre = document.getElementById('g_sifre').value;
+  const mesaj = document.getElementById('girisMesaj');
+
+  if (!sicil || !sifre) {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Lütfen sicil no ve şifrenizi girin.';
+    return;
+  }
+
+  if (sicil === ADMIN_SICIL) {
+    const adminUser = users.find(u => u.sicil === ADMIN_SICIL && u.mail.toLowerCase() === ADMIN_MAIL.toLowerCase());
+    if (adminUser && sifre === adminUser.sifre) {
+      aktif = { ...adminUser, rol: 'admin' };
+      try { localStorage.setItem('hk_aktif', JSON.stringify(aktif)); } catch (e) {}
+      mesaj.textContent = '';
+      document.getElementById('g_sicil').value = '';
+      document.getElementById('g_sifre').value = '';
+      modalKapat('girisModal');
+      ustMenuGuncelle();
+      sayfaAc(aktifSayfa, document.getElementById('m' + aktifSayfa.charAt(0).toUpperCase() + aktifSayfa.slice(1)));
+      return;
+    } else {
+      mesaj.style.color = '#D32F2F';
+      mesaj.textContent = 'Admin şifresi hatalı.';
+      return;
+    }
+  }
+
+  const bulunan = users.find(u => u.sicil === sicil);
+  if (!bulunan) {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Bu sicil / öğrenci numarasıyla kayıt bulunamadı.';
+    return;
+  }
+  if (bulunan.durum === 'Reddedildi') {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Kayıt talebiniz reddedilmiştir. Admin ile iletişime geçin.';
+    return;
+  }
+  if (bulunan.durum !== 'Onaylı' || !bulunan.sifre) {
+    mesaj.style.color = '#8A6D2B';
+    mesaj.textContent = 'Hesabınız henüz admin tarafından onaylanmadı veya şifreniz tanımlanmadı.';
+    return;
+  }
+  if (bulunan.sifre !== sifre) {
+    mesaj.style.color = '#D32F2F';
+    mesaj.textContent = 'Şifre hatalı. Lütfen admin tarafından size iletilen şifreyi girin.';
+    return;
+  }
+
+  aktif = { ...bulunan, rol: 'ogrenci' };
+  try { localStorage.setItem('hk_aktif', JSON.stringify(aktif)); } catch (e) {}
+  mesaj.textContent = '';
+  document.getElementById('g_sicil').value = '';
+  document.getElementById('g_sifre').value = '';
+  modalKapat('girisModal');
+  ustMenuGuncelle();
+  sayfaAc(aktifSayfa, document.getElementById('m' + aktifSayfa.charAt(0).toUpperCase() + aktifSayfa.slice(1)));
+}
+
+function cikisYap() {
+  aktif = null;
+  try { localStorage.removeItem('hk_aktif'); } catch (e) {}
+  ustMenuGuncelle();
+  sayfaAc('anasayfa', document.getElementById('mAnasayfa'));
+}
+
+function yetkiliMi(sayfaKey) {
+  if (sayfaKey === 'anasayfa' || sayfaKey === 'sistem') return true;
+  if (sayfaKey === 'kullanicilar') return adminMi(aktif);
+  if (!aktif) return true;
+  if (adminMi(aktif)) return true;
+  const izinler = Array.isArray(aktif.izinler) ? aktif.izinler : VARSAYILAN_IZINLER;
+  return izinler.includes(sayfaKey);
+}
+
+// DİNAMİK TAHDİT KODLARI YÖNETİMİ
+function tahditTemizle() {
+  if (!adminMi(aktif)) return;
+  if (!confirm('Mevcut tüm tahdit kodlarını temizlemek istediğinize emin misiniz?')) return;
+  tahditler = [];
+  seciliTahditId = null;
+  try { localStorage.setItem('hk_tahditler', JSON.stringify([])); } catch (e) {}
+  islemKaydet('tahdit', 'Tüm tahdit kodları temizlendi');
+  sayfaAc('tahdit', document.getElementById('mTahdit'));
+}
+
+function tahditVarsayilanYukle() {
+  if (!adminMi(aktif)) return;
+  tahditler = VARSAYILAN_TAHDITLER.map(x => ({ ...x }));
+  kaydetTahditler();
+  islemKaydet('tahdit', '2024/4 ve 2024/5 sayılı Genelgeler kapsamındaki tüm tahdit kodları yüklendi');
+  sayfaAc('tahdit', document.getElementById('mTahdit'));
+}
+
+function tahditSil(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (!adminMi(aktif)) return;
+  const silinen = tahditler.find(t => t.id === id);
+  tahditler = tahditler.filter(t => t.id !== id);
+  if (seciliTahditId === id) seciliTahditId = null;
+  kaydetTahditler();
+  islemKaydet('tahdit', `Tahdit kodu silindi: ${silinen ? silinen.kod : id}`);
+  sayfaAc('tahdit', document.getElementById('mTahdit'));
+}
+
+function tahditDetayAc(id) {
+  const t = tahditler.find(item => item.id === id);
+  if (!t) return;
+  seciliTahditId = id;
+  const modal = document.getElementById('tahditDetayModal');
+  const kutu = document.getElementById('tahditDetayIcerik');
+  if (!modal || !kutu) return;
+
+  const isAdmin = adminMi(aktif);
+  kutu.innerHTML = `
+    <button class="close" onclick="tahditDetayKapat()">✕</button>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-right:34px">
+      <span class="tahditDetayRozet">${escapeHtml(t.kod)}</span>
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span class="kapiEtiket" style="margin-top:0">${escapeHtml(t.grup)}</span>
+          <span class="rolOgrenci">${escapeHtml(t.sure)}</span>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-size:22px;margin:6px 0 0">${escapeHtml(t.baslik)}</h3>
+      </div>
+    </div>
+
+    <div class="tahditBolum">
+      <div class="tahditBolumBaslik">Açıklama</div>
+      <div style="font-size:14px;line-height:1.65;color:#222">${escapeHtml(t.aciklama || 'Açıklama girilmedi.')}</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap">
+      ${isAdmin ? `<button class="btnNo" onclick="tahditSil('${t.id}')">Kodu Sil</button>` : '<div></div>'}
+      <button class="btnMaviSolid" onclick="tahditDetayKapat()">Kapat</button>
+    </div>
+  `;
+  modal.classList.add('open');
+}
+
+function tahditDetayKapat() {
+  const modal = document.getElementById('tahditDetayModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function tahditListele() {
+  const a = document.getElementById('tahditListesi');
+  if (!a) return;
+
+  const isAdmin = adminMi(aktif);
+  const liste = tahditler.filter(t => {
+    const aramaMetni = (t.kod + ' ' + t.baslik + ' ' + t.aciklama + ' ' + t.grup + ' ' + t.sure).toLowerCase();
+    return tahditArama === '' || aramaMetni.includes(tahditArama.toLowerCase());
+  });
+
+  if (!tahditler.length) {
+    a.innerHTML = `
+      <div class="bosDurum">
+        <div style="font-size:34px;margin-bottom:8px">🧹</div>
+        <b style="font-size:16px">Tahdit kodları bölümü temiz / boş.</b>
+        <p class="small" style="margin:6px auto 0;max-width:480px">
+          Varsayılan tahdit kodlarını geri yüklemek istersen aşağıdaki butonu kullanabilirsin.
+        </p>
+        ${isAdmin ? `<button class="btnMaviSolid" style="margin-top:14px" onclick="tahditVarsayilanYukle()">Varsayılan Kodları Yükle</button>` : ''}
+      </div>
+    `;
+    return;
+  }
+
+  if (!liste.length) {
+    a.innerHTML = `<div class="bosDurum"><b>Arama kriterine uygun tahdit kodu bulunamadı.</b></div>`;
+    return;
+  }
+
+  a.innerHTML = liste.map(t => {
+    const ilkHarf = (t.kod || '').charAt(0).toLowerCase();
+    return `
+      <div class="tahditKart" onclick="tahditDetayAc('${t.id}')">
+        <div class="tahditSol">
+          <div class="tahditKod ${escapeHtml(ilkHarf)}">${escapeHtml(t.kod)}</div>
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <b style="font-size:16px">${escapeHtml(t.baslik)}</b>
+              <span class="kapiEtiket" style="margin-top:0">${escapeHtml(t.grup)}</span>
+              <span class="rolOgrenci">${escapeHtml(t.sure)}</span>
+            </div>
+            <p class="small" style="margin:8px 0 0;color:#333">${escapeHtml(t.aciklama)}</p>
+            <div class="small" style="margin-top:6px;color:#0B3D91;font-weight:700">Detaylı açıklama için tıkla →</div>
+          </div>
+        </div>
+        ${isAdmin ? `<button class="btnNo" onclick="tahditSil('${t.id}', event)">Sil</button>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+// CEZA HESAPLAMA SİMÜLATÖRÜ
+function cezaUlkeDegisti() {
+  const ulkeSelect = document.getElementById('c_ulke');
+  const izinInput = document.getElementById('c_izin_gun');
+  if (!ulkeSelect || !izinInput) return;
+  const secili = ulkelerListesi.find(u => u.ad === ulkeSelect.value);
+  if (secili && secili.varsayilanGun) {
+    izinInput.value = secili.varsayilanGun;
+  }
+}
+
+function cezaTurDegisti() {
+  const tur = document.getElementById('c_tur').value;
+  const izinInput = document.getElementById('c_izin_gun');
+  if (!izinInput) return;
+  if (tur === 'normal' || tur === 'v69') {
+    cezaUlkeDegisti();
+  } else if (tur === 'vizeli') {
+    izinInput.value = 30;
+  } else if (tur === 'ikamet') {
+    izinInput.value = 365;
+  }
+}
+
+function cezaHesapla() {
+  const ulke = document.getElementById('c_ulke').value;
+  const adsoyad = document.getElementById('c_adsoyad').value.trim();
+  const dogum = document.getElementById('c_dogum').value;
+  const pasaport = document.getElementById('c_pasaport').value.trim();
+  const tur = document.getElementById('c_tur').value;
+  const izinGun = Math.max(1, parseInt(document.getElementById('c_izin_gun').value || '90', 10));
+  const girisStr = document.getElementById('c_giris').value;
+  const cikisStr = document.getElementById('c_cikis_tarih').value;
+  const cikisSekli = document.getElementById('c_cikis').value;
+  const borcDurum = document.getElementById('c_borc').value;
+  const kutu = document.getElementById('c_sonuc');
+
+  if (!ulke) {
+    kutu.innerHTML = '<div class="uyariKutu">Lütfen şahsın vatandaşı olduğu <b>ülkeyi</b> seçin.</div>';
+    return;
+  }
+  if (!girisStr || !cikisStr) {
+    kutu.innerHTML = '<div class="uyariKutu">Lütfen takvimden <b>giriş tarihi</b> ve <b>çıkış tarihini</b> seçin.</div>';
+    return;
+  }
+
+  const giris = new Date(girisStr + 'T00:00:00');
+  const cikis = new Date(cikisStr + 'T00:00:00');
+  const farkMs = cikis - giris;
+  if (farkMs < 0) {
+    kutu.innerHTML = '<div class="uyariKutu">Çıkış tarihi giriş tarihinden önce olamaz.</div>';
+    return;
+  }
+
+  const toplamGun = Math.floor(farkMs / (1000 * 60 * 60 * 24));
+  const ihlalGun = Math.max(0, toplamGun - izinGun);
+
+  const turAdlari = {
+    normal: "Normal Hesaplama (90 Gün)",
+    vizeli: "Vizeli Hesaplama",
+    ikamet: "İkamet Tezkereli Hesaplama",
+    v69: "V69 Hesaplama"
+  };
+
+  islemKaydet('ceza', `Ceza hesaplandı (İhlal Yok): ${ulke} | ${adsoyad || 'İsimsiz'} | ${toplamGun} gün kalış (${girisStr} → ${cikisStr})`, { cezaYazildi: false, ihlalGun: 0 });
+  if (ihlalGun === 0) {
+    kutu.innerHTML = `
+      <div class="sonucKutu" style="background:#EEF8F1;border-color:#B7E1C4">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+          <b style="color:#1B7A3D;font-size:18px">✅ İhlal Yok (${toplamGun} Gün Kalış)</b>
+          <span class="durumOnayli">Cezasız</span>
+        </div>
+        <p style="margin:10px 0;font-size:14px;color:#222">
+          Şahıs <b>${izinGun} günlük</b> yasal süreyi aşmamıştır. Toplam kalış süresi: <b>${toplamGun} gün</b>.
+        </p>
+        <div class="small" style="color:#333">
+          <div><b>Ülke / Uyruk:</b> ${escapeHtml(ulke)}</div>
+          <div><b>Ad Soyad:</b> ${escapeHtml(adsoyad || '-')} | <b>Doğum Tarihi:</b> ${escapeHtml(dogum || '-')} | <b>Pasaport:</b> ${escapeHtml(pasaport || '-')}</div>
+          <div><b>Hesaplama Türü:</b> ${turAdlari[tur]}</div>
+          <div><b>Giriş - Çıkış:</b> ${girisStr} → ${cikisStr}</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  let tahminiYasak = "10 Gün Altı / Kısa Süreli İhlal";
+  let aciklama = `İhlal süresi ${ihlalGun} gün olarak hesaplandı; güncel mevzuat çerçevesinde idari para cezası durumu değerlendirilir.`;
+
+  if (ihlalGun > 10 && ihlalGun <= 90) {
+    tahminiYasak = "3 Ay Giriş Yasağı";
+    aciklama = "10 günden 3 aya kadar olan ihlallerde standart giriş yasağı değerlendirmesi yapılır.";
+  } else if (ihlalGun > 90 && ihlalGun <= 180) {
+    if (cikisSekli === "duzenli_odendi" && borcDurum === "evet") {
+      tahminiYasak = "1 Ay Giriş Yasağı (Hafifletilmiş)";
+      aciklama = "Kendiliğinden düzenli çıkış yapılıp idari para cezası ödendiği için hafifletilmiş süre değerlendirilir.";
+    } else {
+      tahminiYasak = "6 Ay Giriş Yasağı";
+      aciklama = "3 aydan 6 aya kadar olan ihlal süresinde giriş yasağı değerlendirmesi yapılır.";
+    }
+  } else if (ihlalGun > 180 && ihlalGun <= 365) {
+    tahminiYasak = "1 Yıl Giriş Yasağı";
+    aciklama = "6 aydan 1 yıla kadar olan ihlallerde 1 yıl süre değerlendirmesi yapılır.";
+  } else if (ihlalGun > 365 && ihlalGun <= 730) {
+    tahminiYasak = "2 Yıl Giriş Yasağı";
+    aciklama = "1 yıldan 2 yıla kadar olan ihlallerde 2 yıl süre değerlendirmesi yapılır.";
+  } else if (ihlalGun > 730) {
+    tahminiYasak = "5 Yıl Giriş Yasağı";
+    aciklama = "2 yıldan uzun ihlallerde üst süre sınırı değerlendirmesi yapılır.";
+  }
+
+  const borcNotu = (borcDurum === "hayir")
+    ? "<div><b>Borç Durumu:</b> Ödeme yapılmadığı için borç tahsil edilene kadar ek kısıt kaydı değerlendirilir.</div>"
+    : "<div><b>Borç Durumu:</b> Ödeme yapılmış olarak işaretlendi.</div>";
+
+  islemKaydet('ceza', `Ceza yazıldı (${ihlalGun} gün ihlal / ${tahminiYasak}): ${ulke} | ${adsoyad || 'İsimsiz'} | Pasaport: ${pasaport || '-'} | ${girisStr} → ${cikisStr}`, { cezaYazildi: true, ihlalGun });
+  kutu.innerHTML = `
+    <div class="sonucKutu" style="background:#FFF5F5;border-color:#F0B8B8">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <b style="color:#D32F2F;font-size:18px">⚠️ ${ihlalGun} Gün İhlal Süresi (${ihlalGun} Gün Cezalı)</b>
+        <span class="durumRed">${escapeHtml(tahminiYasak)}</span>
+      </div>
+      <p style="margin:10px 0;font-size:14px;color:#222">
+        Toplam kalış süresi <b>${toplamGun} gün</b> (yasal hak: <b>${izinGun} gün</b>). Şahıs <b>${ihlalGun} gün fazla kalmıştır.</b> ${aciklama}
+      </p>
+      <div class="small" style="color:#333">
+        <div><b>Ülke / Uyruk:</b> ${escapeHtml(ulke)}</div>
+        <div><b>Ad Soyad:</b> ${escapeHtml(adsoyad || '-')} | <b>Doğum Tarihi:</b> ${escapeHtml(dogum || '-')} | <b>Pasaport:</b> ${escapeHtml(pasaport || '-')}</div>
+        <div><b>Hesaplama Türü:</b> ${turAdlari[tur]}</div>
+        <div><b>Giriş - Çıkış:</b> ${girisStr} → ${cikisStr}</div>
+        <div><b>Çıkış Şekli:</b> ${cikisSekli === "duzenli_odendi" ? "Düzenli Çıkış" : "Düzensiz / İşlemli Çıkış"}</div>
+        ${borcNotu}
+      </div>
+      <div class="uyariKutu">
+        <b>Bilgilendirme:</b> Bu araç eğitim amaçlı bir simülasyondur. Fiili işlemlerde güncel mevzuat, uyruk bazlı istisnalar ve resmi sistem kayıtları esas alınır.
+      </div>
+    </div>
+  `;
+}
+
+// EVRAK KONTROL LİSTESİ
+function evrakToggle(anahtar) {
+  evrakDurum[anahtar] = !evrakDurum[anahtar];
+  kaydetEvrakDurum();
+  sayfaAc('evrak', document.getElementById('mEvrak'));
+}
+
+function evrakSifirla() {
+  evrakDurum = {};
+  kaydetEvrakDurum();
+  islemKaydet('sistem', 'Evrak kontrol listesi sıfırlandı');
+  sayfaAc('evrak', document.getElementById('mEvrak'));
+}
+
+// KULLANICI YÖNETİMİ
+function kullaniciOnaylaVeSifreAta(sicil) {
+  if (!adminMi(aktif)) return;
+  const input = document.getElementById('sifre_' + sicil);
+  if (!input) return;
+  const yeniSifre = input.value.trim();
+  if (!yeniSifre) {
+    alert('Lütfen öğrenci için bir şifre girin.');
+    input.focus();
+    return;
+  }
+  users = users.map(u => {
+    if (u.sicil === sicil && u.rol !== 'admin') {
+      return {
+        ...u,
+        rol: 'ogrenci',
+        durum: 'Onaylı',
+        sifre: yeniSifre,
+        izinler: Array.isArray(u.izinler) && u.izinler.length ? u.izinler : [...VARSAYILAN_IZINLER]
+      };
+    }
+    return u;
+  });
+  kaydetUsers();
+  rozetGuncelle();
+  sayfaAc('kullanicilar', document.getElementById('menuKullanicilar'));
+}
+
+function kullaniciSifreGuncelle(sicil) {
+  if (!adminMi(aktif)) return;
+  const input = document.getElementById('sifre_' + sicil);
+  if (!input) return;
+  const yeniSifre = input.value.trim();
+  if (!yeniSifre) {
+    alert('Yeni şifre boş olamaz.');
+    input.focus();
+    return;
+  }
+  users = users.map(u => {
+    if (u.sicil === sicil && u.rol !== 'admin') {
+      return { ...u, sifre: yeniSifre };
+    }
+    return u;
+  });
+  kaydetUsers();
+  alert('Öğrenci şifresi güncellendi.');
+  sayfaAc('kullanicilar', document.getElementById('menuKullanicilar'));
+}
+
+function kullaniciReddet(sicil) {
+  if (!adminMi(aktif)) return;
+  users = users.map(u => {
+    if (u.sicil === sicil && u.rol !== 'admin') {
+      return { ...u, durum: 'Reddedildi' };
+    }
+    return u;
+  });
+  kaydetUsers();
+  rozetGuncelle();
+  sayfaAc('kullanicilar', document.getElementById('menuKullanicilar'));
+}
+
+function kullaniciSil(sicil) {
+  if (sicil === ADMIN_SICIL) return;
+  if (!confirm('Bu kullanıcı kaydını silmek istediğinize emin misiniz?')) return;
+  const silinenKul = users.find(u => u.sicil === sicil);
+  users = users.filter(u => u.sicil !== sicil);
+  kaydetUsers();
+  islemKaydet('kullanici', `Kullanıcı silindi: ${silinenKul ? silinenKul.ad : sicil} (${sicil})`);
+  rozetGuncelle();
+  sayfaAc(aktifSayfa, document.getElementById('m' + aktifSayfa.charAt(0).toUpperCase() + aktifSayfa.slice(1)));
+}
+
+function izinDegistir(sicil, izinKey, checked) {
+  if (!adminMi(aktif)) return;
+  users = users.map(u => {
+    if (u.sicil === sicil && u.rol !== 'admin') {
+      const mevcut = new Set(Array.isArray(u.izinler) ? u.izinler : VARSAYILAN_IZINLER);
+      if (checked) mevcut.add(izinKey);
+      else mevcut.delete(izinKey);
+      return { ...u, izinler: Array.from(mevcut) };
+    }
+    return u;
+  });
+  kaydetUsers();
+}
+
+function kullaniciListele() {
+  if (!adminMi(aktif)) return;
+  const alan = document.getElementById('kullaniciListesi');
+  if (!alan) return;
+
+  const ogrenciler = users.filter(u => u.rol !== 'admin');
+  const filtreli = ogrenciler.filter(u => {
+    const durumOk = (kullaniciFiltre === 'Tümü' || u.durum === kullaniciFiltre);
+    const kapiOk = (kapiFiltre === 'Tümü' || u.kapi === kapiFiltre);
+    return durumOk && kapiOk;
+  });
+
+  if (!filtreli.length) {
+    alan.innerHTML = `<div class="bosDurum"><b>Seçili filtreye uygun kullanıcı kaydı bulunamadı.</b></div>`;
+    return;
+  }
+
+  alan.innerHTML = filtreli.map(u => {
+    const durumClass = u.durum === 'Onaylı' ? 'durumOnayli' : (u.durum === 'Reddedildi' ? 'durumRed' : 'durumBekliyor');
+    const izinler = Array.isArray(u.izinler) ? u.izinler : VARSAYILAN_IZINLER;
+
+    return `
+      <div class="kullaniciKart">
+        <div style="flex:1">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <b style="font-size:17px">${escapeHtml(u.ad)}</b>
+            <span class="rolOgrenci">ÖĞRENCİ</span>
+            <span class="${durumClass}">${escapeHtml(u.durum)}</span>
+          </div>
+          <div class="small" style="margin-top:6px">
+            <b>Sicil / No:</b> ${escapeHtml(u.sicil)} &nbsp;|&nbsp;
+            <b>E-posta:</b> ${escapeHtml(u.mail)} &nbsp;|&nbsp;
+            <b>Kayıt Tarihi:</b> ${escapeHtml(u.tarih || '-')}
+          </div>
+          <div class="kapiEtiket">📍 ${escapeHtml(u.kapi || '-')}</div>
+
+          <div style="margin-top:12px">
+            <div class="small" style="font-weight:700;color:#333">Modül Erişim İzinleri:</div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+              ${IZIN_TANIMLARI.map(iz => `
+                <label style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;cursor:pointer">
+                  <input type="checkbox" ${izinler.includes(iz.key) ? 'checked' : ''} onchange="izinDegistir('${escapeHtml(u.sicil)}','${iz.key}',this.checked)">
+                  <span>${iz.ad}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div style="min-width:250px;background:#FAF9F5;border:1px solid #ECE9E0;border-radius:14px;padding:12px">
+          <label style="margin-top:0">ÖĞRENCİ ŞİFRESİ</label>
+          <input id="sifre_${escapeHtml(u.sicil)}" type="text" value="${escapeHtml(u.sifre || '')}" placeholder="Şifre tanımla..." style="margin-top:4px;padding:9px 11px;font-size:14px">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+            ${u.durum !== 'Onaylı'
+              ? `<button class="btnYes" onclick="kullaniciOnaylaVeSifreAta('${escapeHtml(u.sicil)}')">Onayla & Şifre Ata</button>`
+              : `<button class="btnYes" onclick="kullaniciSifreGuncelle('${escapeHtml(u.sicil)}')">Şifreyi Güncelle</button>`
+            }
+            ${u.durum !== 'Reddedildi'
+              ? `<button class="btnNo" onclick="kullaniciReddet('${escapeHtml(u.sicil)}')">Reddet</button>`
+              : ''
+            }
+            <button class="btnNo" onclick="kullaniciSil('${escapeHtml(u.sicil)}')">Sil</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// SAYFA YÖNLENDİRME
+function sayfaAc(s, btn) {
+  if (!s) s = 'anasayfa';
+  if (!yetkiliMi(s)) {
+    s = 'anasayfa';
+    btn = document.getElementById('mAnasayfa');
+  }
+  aktifSayfa = s;
+
+  document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+  if (btn && btn.classList) btn.classList.add('active');
+  else {
+    const defaultBtn = document.getElementById('m' + s.charAt(0).toUpperCase() + s.slice(1));
+    if (defaultBtn) defaultBtn.classList.add('active');
+  }
+
+  document.querySelectorAll('.altMenu button').forEach(b => b.classList.remove('active'));
+  const altBtn = document.getElementById('alt' + s.charAt(0).toUpperCase() + s.slice(1));
+  if (altBtn) altBtn.classList.add('active');
+
+  const el = document.getElementById('icerik');
+  if (!el) return;
+
+  if (s === 'anasayfa') {
+    el.innerHTML = `
+      <section class="hero">
+        <div class="heroIcerik">
+          <span class="heroRozet">HUDUT KAPILARI • EĞİTİM & BİLGİLENDİRME</span>
+          <h1>Hudut Kapıları Genel Bilgilendirme</h1>
+          <p style="font-size:16px;line-height:1.6;margin:0;color:rgba(255,255,255,.92)">
+            İhlal süresi ve ceza simülasyonu, tahdit kodları yönetimi, sınır dışı (DEPORT) süreci ve evrak kontrol adımları için çalışma rehberi.
+          </p>
+          <div class="heroButonlar">
+            <button class="btnMavi" onclick="sayfaAc('ceza',document.getElementById('mCeza'))">Ceza Hesaplama →</button>
+            <button class="btnBeyaz" onclick="sayfaAc('tahdit',document.getElementById('mTahdit'))">Tahdit Kodları</button>
+            <button class="btnBeyaz" onclick="sayfaAc('deport',document.getElementById('mDeport'))">DEPORT Süreci</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="maviKartlar">
+        <div class="maviKart">
+          <div>
+            <b>🧮 Ceza Hesaplama</b>
+            <p class="small" style="margin:8px 0 0">Ülke, şahıs bilgileri, hesaplama türü ve takvim üzerinden giriş-çıkış tarihleriyle ihlal gününü ve tahmini giriş yasağını hesaplayın.</p>
+          </div>
+          <button class="btnMaviSolid" onclick="sayfaAc('ceza',document.getElementById('mCeza'))">Hesaplamaya Git →</button>
+        </div>
+        <div class="maviKart">
+          <div>
+            <b>🚫 Tahdit Kodları</b>
+            <p class="small" style="margin:8px 0 0">Kayıtlı tahdit kodlarını arayın, kategoriye göre filtreleyin; admin yetkisiyle yeni kod ekleyin veya silin.</p>
+          </div>
+          <button class="btnMaviSolid" onclick="sayfaAc('tahdit',document.getElementById('mTahdit'))">Kodları İncele →</button>
+        </div>
+        <div class="maviKart">
+          <div>
+            <b>✈️ DEPORT & Evraklar</b>
+            <p class="small" style="margin:8px 0 0">Sınır dışı işlem adımlarını ve hudut kapısı evrak kontrol listesini adım adım takip edin.</p>
+          </div>
+          <button class="btnMaviSolid" onclick="sayfaAc('deport',document.getElementById('mDeport'))">Süreci Aç →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (s === 'ceza') {
+    el.innerHTML = `
+      <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+      <div class="card">
+        <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">🧮 Ceza ve İhlal Süresi Hesaplama</h2>
+        <p class="small">Önce ülke ve şahıs bilgilerini girin, ardından hesaplama türünü ve takvimden giriş/çıkış tarihlerini seçin.</p>
+
+        <div class="card" style="background:#FAF9F5;margin-top:16px">
+          <b style="color:#0B3D91;font-size:15px">1. Şahıs ve Pasaport Bilgileri</b>
+          <div class="grid2">
+            <div>
+              <label>UYRUĞU (ÜLKE SEÇİN) *</label>
+              <select id="c_ulke" onchange="cezaUlkeDegisti()">
+                <option value="">-- Ülke Seçin --</option>
+                ${ulkelerListesi.map(u => `<option value="${escapeHtml(u.ad)}">${escapeHtml(u.ad)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label>AD SOYAD *</label>
+              <input id="c_adsoyad" placeholder="Örn: Ivan Petrov">
+            </div>
+            <div>
+              <label>DOĞUM TARİHİ</label>
+              <input id="c_dogum" type="date">
+            </div>
+            <div>
+              <label>PASAPORT NO</label>
+              <input id="c_pasaport" placeholder="Örn: U12345678">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:#FAF9F5;margin-top:14px">
+          <b style="color:#0B3D91;font-size:15px">2. Hesaplama Türü ve Tarih Bilgileri</b>
+          <div class="grid2">
+            <div>
+              <label>HESAPLAMA TÜRÜ *</label>
+              <select id="c_tur" onchange="cezaTurDegisti()">
+                <option value="normal">Normal Hesaplama (90 Gün Kuralı)</option>
+                <option value="vizeli">Vizeli Hesaplama</option>
+                <option value="ikamet">İkamet Tezkereli Hesaplama</option>
+                <option value="v69">V69 Hesaplama</option>
+              </select>
+            </div>
+            <div id="c_izin_gun_kutu">
+              <label>YASAL KALIŞ HAKKI (GÜN)</label>
+              <input id="c_izin_gun" type="number" min="1" value="90">
+            </div>
+            <div>
+              <label>GİRİŞ TARİHİ *</label>
+              <input id="c_giris" type="date">
+            </div>
+            <div>
+              <label>ÇIKIŞ TARİHİ *</label>
+              <input id="c_cikis_tarih" type="date">
+            </div>
+            <div>
+              <label>ÇIKIŞ ŞEKLİ</label>
+              <select id="c_cikis">
+                <option value="duzenli_odendi">Düzenli Çıkış</option>
+                <option value="duzensiz">Düzensiz / İşlemli Çıkış</option>
+              </select>
+            </div>
+            <div>
+              <label>CEZA / BORÇ ÖDEME DURUMU</label>
+              <select id="c_borc">
+                <option value="evet">Ödendi</option>
+                <option value="hayir">Ödenmedi</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" onclick="cezaHesapla()">Ceza ve İhlal Süresini Hesapla →</button>
+        <div id="c_sonuc"></div>
+      </div>
+    `;
+    return;
+  }
+
+  if (s === 'tahdit') {
+    const isAdmin = adminMi(aktif);
+
+    el.innerHTML = `
+      <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div>
+            <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">🚫 Tahdit Kodları</h2>
+            <p class="small" style="margin:6px 0 0">Kodlara tıklayarak detaylı açıklamayı görüntüleyebilirsiniz.</p>
+          </div>
+          ${isAdmin ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="filtreBtn" onclick="tahditVarsayilanYukle()">Varsayılan Kodları Yükle</button><button class="btnNo" onclick="tahditTemizle()">Listeyi Temizle</button></div>` : ''}
+        </div>
+
+        <div style="margin-top:12px">
+          <label>KOD, BAŞLIK, GRUP VEYA AÇIKLAMA ARA</label>
+          <input id="tahditAramaInput" value="${escapeHtml(tahditArama)}" placeholder="Örn: V-71, Ç-114, N-120, O-177, vize..." oninput="tahditArama=this.value;tahditListele()">
+        </div>
+
+        <div id="tahditListesi" style="margin-top:18px"></div>
+      </div>
+    `;
+    tahditListele();
+    return;
+  }
+
+  if (s === 'deport') {
+    el.innerHTML = `
+      <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+      <div class="card">
+        <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">✈️ DEPORT (Sınır Dışı Etme) Süreci</h2>
+        <p class="small">Hudut kapıları ve ilgili birimlerde yürütülen sınır dışı işlemlerinin genel eğitim akışı:</p>
+
+        <div class="grid2" style="margin-top:14px">
+          <div class="card" style="margin-top:0;background:#FAF9F5">
+            <b style="color:#0B3D91">1. Tespit ve Kayıt Kontrolü</b>
+            <p class="small" style="margin:6px 0 0">Yasal kalış ihlali, tahdit kaydı veya giriş/çıkış şartlarının sağlanmaması durumunun tespiti ve sistem kayıtlarının incelenmesi.</p>
+          </div>
+          <div class="card" style="margin-top:0;background:#FAF9F5">
+            <b style="color:#0B3D91">2. Karar ve Tebligat İşlemleri</b>
+            <p class="small" style="margin:6px 0 0">İlgili mevzuat uyarınca sınır dışı etme kararının değerlendirilmesi, tutanakların düzenlenmesi ve şahsa tebliğ edilmesi.</p>
+          </div>
+          <div class="card" style="margin-top:0;background:#FAF9F5">
+            <b style="color:#0B3D91">3. İdari Para Cezası ve Masraf Takibi</b>
+            <p class="small" style="margin:6px 0 0">İhlal süresine bağlı ceza/harç durumunun ve varsa seyahat/konaklama masraflarının kontrol edilmesi.</p>
+          </div>
+          <div class="card" style="margin-top:0;background:#FAF9F5">
+            <b style="color:#0B3D91">4. Sevk, Refakat ve Çıkış Kaydı</b>
+            <p class="small" style="margin:6px 0 0">Uçuş/kara/deniz sevk koordinasyonu, teslim-tesellüm tutanakları ve çıkış işleminin sisteme işlenmesi.</p>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (s === 'evrak') {
+    let toplamMadde = 0;
+    let tamamlananMadde = 0;
+    EVRAK_GRUPLARI.forEach(g => {
+      g.maddeler.forEach((_, idx) => {
+        toplamMadde++;
+        if (evrakDurum[`${g.id}_${idx}`]) tamamlananMadde++;
+      });
+    });
+
+    el.innerHTML = `
+      <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+          <div>
+            <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">📄 Evrak Kontrol Listesi</h2>
+            <p class="small" style="margin:6px 0 0">Tamamlanan kontrol adımlarını işaretleyebilirsiniz (${tamamlananMadde} / ${toplamMadde}).</p>
+          </div>
+          <button class="filtreBtn" onclick="evrakSifirla()">Listeyi Sıfırla</button>
+        </div>
+
+        <div class="grid2" style="margin-top:16px">
+          ${EVRAK_GRUPLARI.map(g => `
+            <div class="card" style="margin-top:0;background:#FAF9F5">
+              <b style="color:#0B3D91;font-size:15px">${escapeHtml(g.baslik)}</b>
+              ${g.maddeler.map((m, idx) => {
+                const key = `${g.id}_${idx}`;
+                const checked = Boolean(evrakDurum[key]);
+                return `
+                  <label class="checkItem ${checked ? 'tamam' : ''}">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="evrakToggle('${key}')">
+                    <span>${escapeHtml(m)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (s === 'kullanicilar') {
+    if (!adminMi(aktif)) {
+      el.innerHTML = `
+        <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+        <div class="card">
+          <h2 style="font-family:'Fraunces',serif;margin:0">Yetkisiz Erişim</h2>
+          <p class="small">Kullanıcı yönetimi yalnızca admin hesabına açıktır.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const ogrenciler = users.filter(u => u.rol !== 'admin');
+    const kapilar = ['Tümü', ...Array.from(new Set(ogrenciler.map(u => u.kapi).filter(Boolean)))];
+    const durumlar = ['Bekliyor', 'Onaylı', 'Reddedildi', 'Tümü'];
+
+    el.innerHTML = `
+      <button class="geriBtn" onclick="geriDon()">← Anasayfa</button>
+      <div class="card">
+        <h2 style="font-family:'Fraunces',serif;font-size:28px;margin:0">👥 Kullanıcı ve Talep Yönetimi</h2>
+        <p class="small">Öğrenci kayıt taleplerini onaylayabilir, şifre tanımlayabilir/güncelleyebilir ve modül izinlerini düzenleyebilirsiniz.</p>
+
+        <div class="grid2" style="margin-top:12px">
+          <div>
+            <label>DURUM FİLTRESİ</label>
+            <div class="filtreSatir" style="margin-top:6px">
+              ${durumlar.map(d => `
+                <button class="filtreBtn ${kullaniciFiltre === d ? 'active' : ''}" onclick="kullaniciFiltre='${d}';kullaniciListele();sayfaAc('kullanicilar',document.getElementById('menuKullanicilar'))">${d}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label>HUDUT KAPISI FİLTRESİ</label>
+            <select onchange="kapiFiltre=this.value;kullaniciListele()">
+              ${kapilar.map(k => `<option value="${escapeHtml(k)}" ${kapiFiltre === k ? 'selected' : ''}>${escapeHtml(k)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div id="kullaniciListesi" style="margin-top:16px"></div>
+      </div>
+    `;
+    kullaniciListele();
+    return;
+  }
+
+  if (s === 'sistem') {
+    el.innerHTML = sistemSayfasiHTML();
+  }
+}
+
+ustMenuGuncelle();
+sayfaAc('anasayfa', document.getElementById('mAnasayfa'));
+</script>
+</body>
+</html>
